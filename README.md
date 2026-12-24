@@ -30,3 +30,17 @@ Toutes les règles sont dans [markdown-clair/SKILL.md](markdown-clair/SKILL.md).
 rm markdown-clair.zip
 zip -r markdown-clair.zip markdown-clair
 ```
+
+## Le site de démonstration
+
+Le site est dans [site](site), en HTML, CSS et JavaScript simples. Les exemples sont dans `site/content`.
+
+Après un changement des exemples ou du skill, reconstruire les données :
+
+```bash
+cd site
+npm install
+npm run build
+```
+
+Cloudflare publie le dossier `site/public` à chaque envoi sur `main`.
