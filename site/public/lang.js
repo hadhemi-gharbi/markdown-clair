@@ -1,7 +1,6 @@
 // Le français de la page est dans index.html ; ici, sa version anglaise et les textes de app.js.
 const PAGE_EN = {
   "by": "by",
-  "made": "Created by",
   "pReport": "A report",
   "pCompare": "A comparison",
   "pGuide": "A guide",
