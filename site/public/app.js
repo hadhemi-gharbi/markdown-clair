@@ -49,7 +49,7 @@
     a.pause();
     anims.push(a);
   }
-  const label = () => { $('[data-play] span').textContent = running ? ui.skip : ui.play; $('[data-play] use').setAttribute('href', running ? '#i-skip' : '#i-again'); };
+  const label = () => { win.classList.toggle('playing', running); $('[data-play] span').textContent = running ? ui.skip : ui.play; $('[data-play] use').setAttribute('href', running ? '#i-skip' : '#i-again'); };
 
   function finish() {
     anims.forEach((a) => a.cancel());

@@ -111,6 +111,7 @@ html:not([lang=en]) .only-en { display: none; }
 .pane > h2 small { font-size: 13px; font-weight: 400; color: var(--dim); }
 .apres h2 span { padding: 5px 11px; margin-left: -11px; border-radius: 6px; background: var(--acc); color: var(--on); }
 .body { flex: 1 1 0; overflow: auto; padding: 16px 20px 20px; scrollbar-width: thin; scrollbar-color: var(--dim) transparent; }
+.playing .body { scrollbar-color: transparent transparent; }
 .body:focus-visible { outline-color: var(--acc); outline-offset: -3px; }
 .me { width: fit-content; padding: 9px 12px; border: 1px solid var(--line); border-radius: 7px; background: var(--field); color: var(--strong); margin-bottom: 14px; font-size: 14px; }
 .cmd { color: var(--acc); font: 600 13.5px/1.5 var(--mono); }
@@ -134,7 +135,7 @@ html:not([lang=en]) .only-en { display: none; }
 .md strong { color: var(--strong); }
 .md a { color: var(--link); }
 .md ul, .md ol { margin: 0 0 12px; padding-left: 24px; } .md li { margin: 5px 0; }
-.md .scroll { overflow-x: auto; margin-bottom: 12px; }
+.md .scroll { overflow: auto hidden; margin-bottom: 12px; }
 .md table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .md th, .md td { padding: 6px 13px; border: 1px solid var(--grid); text-align: left; } .md th { color: var(--strong); background: var(--field); }
 .md code { padding: 1px 5px; border-radius: 4px; background: var(--chip); color: var(--chip-ink); font: .9em var(--mono); }
