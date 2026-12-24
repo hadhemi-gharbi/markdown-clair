@@ -1,5 +1,6 @@
 // Transforme content/fr et content/en en public/data.js, avec markdown-it (le moteur de l'aperçu de VS Code).
 import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import MarkdownIt from 'markdown-it';
 
 const md = new MarkdownIt({ html: false, linkify: true, breaks: false });
@@ -56,3 +57,10 @@ const demos = Object.fromEntries(Object.entries(texts).map(([lang, list]) => [la
 
 writeFileSync(new URL('public/data.js', import.meta.url),
   `// Fichier généré par build.mjs : modifier content/ ou le SKILL.md, puis lancer « npm run build ».\nconst DEMOS = ${JSON.stringify(demos, null, 1)};\nconst SKILL = ${JSON.stringify(readFileSync(new URL('../markdown-clair/SKILL.md', import.meta.url), 'utf8'))};\n`);
+
+// Chaque fichier reçoit son empreinte dans index.html : un navigateur ne mélange jamais deux versions.
+const page = new URL('public/index.html', import.meta.url);
+writeFileSync(page, readFileSync(page, 'utf8').replace(/(href|src)="(style\.css|lang\.js|data\.js|app\.js)(\?v=\w+)?"/g, (_, attr, file) => {
+  const hash = createHash('sha256').update(readFileSync(new URL(`public/${file}`, import.meta.url))).digest('hex').slice(0, 10);
+  return `${attr}="${file}?v=${hash}"`;
+}));
