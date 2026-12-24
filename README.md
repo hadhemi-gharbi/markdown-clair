@@ -27,7 +27,13 @@ Dans une conversation, taper ces deux lignes l'une après l'autre :
 
 Dans le panneau de VS Code, taper `/plugins`, ajouter `hadhemi-gharbi/markdown-clair` dans l'onglet « Marketplaces », puis cliquer sur « Install » dans l'onglet « Plugins ».
 
-La commande du skill devient alors `/markdown-clair:markdown-clair`.
+Charger ensuite le plugin avec `/reload-plugins`, ou fermer puis rouvrir Claude Code.
+
+La commande du skill devient alors `/markdown-clair:markdown-clair`. Écrire la demande sur la même ligne, par exemple :
+
+```text
+/markdown-clair:markdown-clair remets en forme README.md
+```
 
 ### Avec le zip
 

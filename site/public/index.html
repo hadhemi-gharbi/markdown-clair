@@ -145,15 +145,16 @@
 <section class="install" id="installer">
   <div>
     <h2 data-t="instH">Installe-le dans Claude Code</h2>
-    <p data-t="instP">Tape ces deux commandes l'une après l'autre. Il n'y a rien à télécharger ni à ranger.</p>
-    <p data-t="instVs">Dans le panneau de VS Code, tu peux aussi le faire à la souris : tape <code>/plugins</code>, ajoute <code>hadhemi-gharbi/markdown-clair</code> dans l'onglet Marketplaces, puis clique sur Install dans l'onglet Plugins.</p>
+    <p data-t="instP">Tape ces commandes l'une après l'autre dans Claude Code. Il n'y a rien à télécharger ni à ranger.</p>
+    <p data-t="instVs">Dans le panneau de VS Code, tu peux aussi le faire à la souris : tape <code>/plugins</code>, ajoute <code>hadhemi-gharbi/markdown-clair</code> dans l'onglet Marketplaces, puis clique sur Install dans l'onglet Plugins. Passe ensuite à l'étape 3.</p>
     <p class="only-en" lang="en">The skill’s own instructions are written in French. It keeps your files in the language they are written in.</p>
   </div>
   <div class="side">
     <ol>
       <li><b data-t="s1">Ajoute le dépôt.</b><span class="line"><code>/plugin marketplace add hadhemi-gharbi/markdown-clair</code><button data-line data-t="copyLine">Copier</button></span></li>
       <li><b data-t="s2">Installe le skill.</b><span class="line"><code>/plugin install markdown-clair@markdown-clair</code><button data-line data-t="copyLine">Copier</button></span></li>
-      <li><b data-t="s3">Appelle-le.</b><span class="line"><code>/markdown-clair:markdown-clair</code><button data-line data-t="copyLine">Copier</button></span></li>
+      <li><b data-t="s3">Charge-le.</b><span class="line"><code>/reload-plugins</code><button data-line data-t="copyLine">Copier</button></span><span data-t="s3b">Ou ferme Claude Code, puis rouvre-le. Tape <code>/markdown</code> : <code>markdown-clair</code> doit apparaître dans la liste.</span></li>
+      <li><b data-t="s4">Appelle-le avec ta demande.</b><span data-t="s4b">Écris toujours ta demande sur la même ligne. Tapé seul, il n'affiche rien de spécial.</span><span class="line"><code data-t="ex1">/markdown-clair:markdown-clair compare React, Vue et Angular : prix, difficulté, usage, puis donne les étapes pour commencer</code><button data-line data-t="copyLine">Copier</button></span><span data-t="s4c">Ou avec un de tes fichiers :</span><span class="line"><code data-t="ex2">/markdown-clair:markdown-clair remets en forme README.md</code><button data-line data-t="copyLine">Copier</button></span></li>
     </ol>
     <p class="msg" role="status"></p>
   </div>
@@ -163,7 +164,7 @@
       <p data-t="zipP">Choisis une seule des deux méthodes, pour ne pas avoir le skill en double.</p>
       <ol>
         <li data-t="z1">Dézippe le dossier dans tes skills personnels. Tu dois obtenir <code>~/.claude/skills/markdown-clair/SKILL.md</code></li>
-        <li data-t="z2">Appelle-le avec <code>/markdown-clair</code></li>
+        <li data-t="z2">Appelle-le avec <code>/markdown-clair</code>, suivi de ta demande.</li>
       </ol>
       <button class="cta" data-download><svg><use href="#i-down"/></svg><span data-t="download">Télécharger le skill</span></button>
       <button data-t="copy" class="ghost" data-copy>Copier le fichier SKILL.md</button>
@@ -175,7 +176,7 @@
 
 <footer><p data-t="foot">Démonstration indépendante, sans lien avec Microsoft ni Anthropic. L'ordinateur portable et ses fenêtres sont dessinés.</p><a data-t="again" href="#demo">Revoir la démo</a></footer>
 
-<script src="lang.js?v=113876964f"></script>
+<script src="lang.js?v=480a8ce5e1"></script>
 <script src="data.js?v=ae1f3dee7c"></script>
 <script src="app.js?v=7c00125472"></script>
 </body>

@@ -20,7 +20,13 @@ const PAGE_EN = {
   "copy": "Copy the SKILL.md file",
   "s1": "Add the repository.",
   "s2": "Install the skill.",
-  "s3": "Call it.",
+  "s3": "Load it.",
+  "s3b": "Or close Claude Code and open it again. Type <code>/markdown</code>: <code>markdown-clair</code> should be in the list.",
+  "s4": "Call it with your request.",
+  "s4b": "Always write your request on the same line. Typed alone, it shows nothing special.",
+  "ex1": "/markdown-clair:markdown-clair compare React, Vue and Angular: price, difficulty, use, then give the steps to get started",
+  "s4c": "Or with one of your files:",
+  "ex2": "/markdown-clair:markdown-clair tidy up README.md",
   "foot": "Independent demo, not affiliated with Microsoft or Anthropic. The laptop and its windows are drawings.",
   "again": "Back to the demo",
   "pAll": "Everything",
@@ -40,13 +46,13 @@ const PAGE_EN = {
   "lBefore": "Answer without the skill",
   "lAfter": "Answer with the skill",
   "tryH": "Try it on your next answer",
-  "instP": "Type these two commands, one after the other. There is nothing to download or put away.",
-  "instVs": "In the VS Code panel, you can also use the mouse: type <code>/plugins</code>, add <code>hadhemi-gharbi/markdown-clair</code> in the Marketplaces tab, then click Install in the Plugins tab.",
+  "instP": "Type these commands in Claude Code, one after the other. There is nothing to download or put away.",
+  "instVs": "In the VS Code panel, you can also use the mouse: type <code>/plugins</code>, add <code>hadhemi-gharbi/markdown-clair</code> in the Marketplaces tab, then click Install in the Plugins tab. Then go to step 3.",
   "copyLine": "Copy",
   "zipH": "Install with the zip file instead",
   "zipP": "Pick only one of the two methods, so you don’t get the skill twice.",
   "z1": "Unzip the folder into your personal skills. You should get <code>~/.claude/skills/markdown-clair/SKILL.md</code>",
-  "z2": "Call it with <code>/markdown-clair</code>"
+  "z2": "Call it with <code>/markdown-clair</code>, followed by your request."
 };
 const UI = {
   "fr": {
