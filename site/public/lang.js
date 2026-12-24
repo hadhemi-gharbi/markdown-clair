@@ -3,7 +3,7 @@ const PAGE_EN = {
   "navForms": "What it changes",
   "navInstall": "Install",
   "h1": "Your Markdown, finally a pleasure to read",
-  "intro": "markdown-clair is a skill for Claude Code. It turns your files and answers into real tables, lists and headings, ready for the VS Code preview.",
+  "intro": "markdown-clair is a skill for Claude Code. It turns your files and answers into real tables, lists and headings.",
   "download": "Download the skill",
   "without": "Without the skill",
   "with": "With the skill",
@@ -24,7 +24,7 @@ const PAGE_EN = {
   "s2b": "For example <code>/markdown-clair clean up README.md</code>",
   "s3": "Open the preview in VS Code.",
   "s3b": "<kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>V</kbd>, or <kbd>Cmd</kbd> <kbd>Shift</kbd> <kbd>V</kbd> on Mac",
-  "foot": "Independent demo, not affiliated with Microsoft or Anthropic. The window is a reproduction.",
+  "foot": "Independent demo, not affiliated with Microsoft or Anthropic. The computer and its windows are drawings.",
   "again": "Back to the demo",
   "pAll": "Everything",
   "pTable": "Table",
@@ -36,7 +36,11 @@ const PAGE_EN = {
   "lTheme": "VS Code colors",
   "dark": "Dark",
   "light": "Light",
-  "ask": "How do I install the project?"
+  "ask": "How do I install the project?",
+  "hint": "Write to Claude Code",
+  "lSides": "Version shown",
+  "lBefore": "Answer without the skill",
+  "lAfter": "Answer with the skill"
 };
 const UI = {
   "fr": {
@@ -46,7 +50,9 @@ const UI = {
     "failed": "Le téléchargement n’a pas abouti. Copie le fichier SKILL.md à la place.",
     "copied": "SKILL.md est copié. Colle-le dans ~/.claude/skills/markdown-clair/SKILL.md",
     "blocked": "La copie est bloquée par le navigateur. Télécharge le skill à la place.",
-    "file": "reponse.md"
+    "file": "reponse.md",
+    "play": "Revoir l’animation",
+    "skip": "Passer l’animation"
   },
   "en": {
     "title": "markdown-clair demo",
@@ -55,6 +61,8 @@ const UI = {
     "failed": "The download did not go through. Copy the SKILL.md file instead.",
     "copied": "SKILL.md is copied. Paste it into ~/.claude/skills/markdown-clair/SKILL.md",
     "blocked": "Your browser blocked the copy. Download the skill instead.",
-    "file": "answer.md"
+    "file": "answer.md",
+    "play": "Replay the animation",
+    "skip": "Skip the animation"
   }
 };

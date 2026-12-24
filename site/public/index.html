@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23cdbfff'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h9' stroke='%231c1130' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=2f5b0da369">
+<link rel="stylesheet" href="style.css?v=9bd58bf48b">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -20,6 +20,19 @@
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M6.5 10l5.5 5.5 5.5-5.5M5 20h14"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+    <symbol id="i-min" viewBox="0 0 24 24"><path d="M6 17h12"/></symbol>
+    <symbol id="i-max" viewBox="0 0 24 24"><path d="M6.5 6.5h11v11h-11z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6.50 6.50 11 11M17.50 6.5l-11 11"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-editor" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.50 5l-3 14"/></symbol>
+    <symbol id="i-term" viewBox="0 0 24 24"><path d="M3.50 5h17v14h-17zM7 9.5l3 2.5-3 2.5M12.50 15H16"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.50 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.50 6h6l2 2.5h9V19h-17z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><path d="M5 5h4v4H5zM15 5h4v4h-4zM5 15h4v4H5zM15 15h4v4h-4z"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 10c5-5 13-5 18 0M6.50 13.5c3-3 8-3 11 0M10 17c1-1 3-1 4 0"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.50 9.5zM15.50 9c1.50 2 1.50 4 0 6M18.50 6.5c3 3.50 3 7.50 0 11"/></symbol>
+    <symbol id="i-skip" viewBox="0 0 24 24"><path d="m6 6 9 6-9 6zM18 6v12"/></symbol>
+    <symbol id="i-again" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.2-5.100M5 4v4.5h4.5"/></symbol>
   </defs>
 </svg>
 
@@ -38,10 +51,13 @@
 <main>
 <section class="hero" id="demo">
   <div class="intro">
-    <h1 data-t="h1">Ton Markdown, enfin agréable à lire</h1>
     <div>
-      <p data-t="intro">markdown-clair est un skill pour Claude Code. Il range tes fichiers et tes réponses en vrais tableaux, listes et titres, prêts pour l'aperçu de VS Code.</p>
+      <h1 data-t="h1">Ton Markdown, enfin agréable à lire</h1>
+      <p data-t="intro">markdown-clair est un skill pour Claude Code. Il range tes fichiers et tes réponses en vrais tableaux, listes et titres.</p>
+    </div>
+    <div class="acts">
       <button class="cta" data-download><svg><use href="#i-down"/></svg><span data-t="download">Télécharger le skill</span></button>
+      <button class="again" data-play><svg><use href="#i-again"/></svg><span></span></button>
     </div>
   </div>
 
@@ -65,24 +81,52 @@
     </div>
   </div>
 
-  <div class="win" data-theme="dark" role="region" aria-label="Le même contenu sans et avec le skill, dans une fenêtre de type VS Code" data-label="lWin">
-    <div class="title"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="search"><svg><use href="#i-search"/></svg><span data-t="project">mon-projet</span></span></div>
-    <div class="work">
-      <div class="activity" aria-hidden="true">
-        <svg><use href="#i-files"/></svg><svg><use href="#i-search"/></svg><svg><use href="#i-branch"/></svg><svg><use href="#i-blocks"/></svg><svg class="on"><use href="#i-chat"/></svg>
+  <div class="stage">
+    <div class="room">
+      <div class="desk" aria-hidden="true"></div>
+      <div class="stand" aria-hidden="true"></div>
+      <svg class="mug" viewBox="0 0 90 80" aria-hidden="true"><ellipse cx="38" cy="73" rx="38" ry="6" fill="#1c1130" opacity=".16"/><path d="M62 24h9a11 11 0 0 1 0 28h-10" fill="none" stroke="#6f55c9" stroke-width="7"/><path d="M12 12h52v48a12 12 0 0 1-12 12H24a12 12 0 0 1-12-12Z" fill="#7d62d8"/><path d="M12 12h12v60a12 12 0 0 1-12-12Z" fill="#6a50c4"/><ellipse cx="38" cy="12" rx="26" ry="5" fill="#2b1a4d"/></svg>
+      <svg class="plant" viewBox="0 0 110 120" aria-hidden="true"><ellipse cx="55" cy="112" rx="42" ry="7" fill="#1c1130" opacity=".16"/><g fill="#3d7a5e"><path d="M55 74C30 66 14 46 12 20c24 6 40 26 43 54Z"/><path d="M55 74c25-6 42-24 45-48-25 4-42 22-45 48Z" fill="#4c9172"/><path d="M55 76C42 54 42 26 56 4c13 24 12 50-1 72Z" fill="#59a383"/></g><path d="M29 72h52l-6 40H35Z" fill="#2b1a4d"/><path d="M26 68h58v11H26Z" fill="#3b2468"/></svg>
+      <div class="keys" aria-hidden="true"></div>
+      <svg class="mouse" viewBox="0 0 60 44" aria-hidden="true"><ellipse cx="30" cy="36" rx="29" ry="7" fill="#1c1130" opacity=".18"/><path d="M4 26C4 12 15 5 30 5s26 7 26 21-11 13-26 13S4 40 4 26Z" fill="#2b1a4d"/><path d="M30 6v11" stroke="#8f7ad0" stroke-width="3"/></svg>
+
+      <div class="monitor">
+        <div class="screen">
+          <svg class="wall" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#3a2370" d="M0 0h1200v700H0z"/><circle cx="880" cy="250" r="120" fill="#cdbfff"/><path fill="#5a3fa8" d="M0 420c200-120 380-90 560-10s400 60 640-90v380H0z"/><path fill="#432a83" d="M0 520c220-90 420-20 640 20s380-20 560-90v250H0z"/><path fill="#2b1a4d" d="M0 620c260-70 520 10 760 0s320-50 440-70v150H0z"/></svg>
+          <div class="panel" aria-hidden="true"><span class="spaces"><i></i><i></i><i></i></span><time></time><span class="tray"><svg><use href="#i-wifi"/></svg><svg><use href="#i-sound"/></svg></span></div>
+          <div class="dock" aria-hidden="true"><i><svg><use href="#i-folder"/></svg></i><i><svg><use href="#i-globe"/></svg></i><i class="app"><svg><use href="#i-editor"/></svg></i><i><svg><use href="#i-term"/></svg></i><i class="last"><svg><use href="#i-grid"/></svg></i></div>
+
+          <div class="win" data-theme="dark" data-side="apres" role="region" aria-label="Le même contenu sans et avec le skill, dans une fenêtre de type VS Code" data-label="lWin">
+            <div class="title"><span class="search"><svg><use href="#i-search"/></svg><span data-t="project">mon-projet</span></span><span class="ctl" aria-hidden="true"><svg><use href="#i-min"/></svg><svg><use href="#i-max"/></svg><svg><use href="#i-close"/></svg></span></div>
+            <div class="sides" role="group" aria-label="Version affichée" data-label="lSides">
+              <i class="pill" aria-hidden="true"></i>
+              <button data-side-to="avant" data-t="without">Sans le skill</button>
+              <button data-side-to="apres" data-t="with">Avec le skill</button>
+            </div>
+            <div class="work">
+              <div class="activity" aria-hidden="true"><svg><use href="#i-files"/></svg><svg><use href="#i-search"/></svg><svg><use href="#i-branch"/></svg><svg><use href="#i-blocks"/></svg><svg class="on"><use href="#i-chat"/></svg></div>
+              <section class="pane avant">
+                <h2><span data-t="without">Sans le skill</span><small data-where>Claude Code</small></h2>
+                <div class="body" tabindex="0" role="group" aria-label="Réponse sans le skill" data-label="lBefore"><div class="flow"><p class="me" data-t="ask">Comment installer le projet ?</p><div class="reply"></div></div></div>
+              </section>
+              <section class="pane apres">
+                <h2><span data-t="with">Avec le skill</span><small data-where>Claude Code</small></h2>
+                <div class="body" tabindex="0" role="group" aria-label="Réponse avec le skill" data-label="lAfter"><div class="flow"><p class="me cmd">/markdown-clair</p><div class="reply"></div></div></div>
+              </section>
+            </div>
+            <div class="ask" aria-hidden="true"><span class="hint" data-t="hint">Écris à Claude Code</span><span class="typed">/markdown-clair</span><i class="send"><svg><use href="#i-send"/></svg></i></div>
+            <div class="status"><span><svg><use href="#i-branch"/></svg>main</span><span class="r"><span>UTF-8</span><span>Markdown</span></span></div>
+          </div>
+          <svg class="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5v17l4.5-4 3 6.5 3-1.400-3-6.300h6Z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg>
+          <div class="off" aria-hidden="true"></div>
+        </div>
       </div>
-      <section class="pane avant">
-        <h2><span data-t="without">Sans le skill</span><small data-where>Claude Code</small></h2>
-        <div class="body"><p class="me" data-t="ask">Comment installer le projet ?</p><div class="reply"></div></div>
-      </section>
-      <section class="pane apres">
-        <h2><span data-t="with">Avec le skill</span><small data-where>Claude Code</small></h2>
-        <div class="body"><p class="me" data-t="ask">Comment installer le projet ?</p><div class="reply"></div></div>
-      </section>
     </div>
-    <div class="status"><span><svg><use href="#i-branch"/></svg>main</span><span class="r"><span>UTF-8</span><span>Markdown</span></span></div>
   </div>
-  <p class="note" data-t="note">Les deux côtés disent la même chose, avec les mêmes chiffres. Seule la mise en forme change. C'est un exemple écrit d'avance en suivant les règles du skill.</p>
+
+  <div class="under">
+    <p class="note" data-t="note">Les deux côtés disent la même chose, avec les mêmes chiffres. Seule la mise en forme change. C'est un exemple écrit d'avance en suivant les règles du skill.</p>
+  </div>
 </section>
 
 <section class="keep" id="formes">
@@ -110,10 +154,10 @@
 </section>
 </main>
 
-<footer><p data-t="foot">Démonstration indépendante, sans lien avec Microsoft ni Anthropic. La fenêtre est une reproduction.</p><a data-t="again" href="#demo">Revoir la démo</a></footer>
+<footer><p data-t="foot">Démonstration indépendante, sans lien avec Microsoft ni Anthropic. L'ordinateur et ses fenêtres sont dessinés.</p><a data-t="again" href="#demo">Revoir la démo</a></footer>
 
-<script src="lang.js?v=89f9cb4833"></script>
-<script src="data.js?v=4403c8f059"></script>
-<script src="app.js?v=6af2fd1446"></script>
+<script src="lang.js?v=e1bf0adebb"></script>
+<script src="data.js?v=ae1f3dee7c"></script>
+<script src="app.js?v=3cec2014c4"></script>
 </body>
 </html>

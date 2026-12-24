@@ -30,20 +30,12 @@ function source(s) {
   }).join('');
 }
 
-// Chaque choix du site assemble des morceaux de content/<langue>/, dans cet ordre.
-const parts = {
-  tout: ['texte', 'tableau', 'etapes', 'code', 'points'],
-  tableau: ['tableau'],
-  listes: ['etapes', 'points'],
-  texte: ['texte'],
-  code: ['code'],
-};
-const side = (lang, names, version) => {
-  const text = names.map((n) => read(`${lang}/${n}.${version}.md`).trim()).join('\n\n');
-  return { preview: preview(text), source: source(text) };
-};
+// Un morceau par fichier de content/<langue>/ ; app.js les assemble selon le choix du visiteur.
 const demos = Object.fromEntries(['fr', 'en'].map((lang) => [lang, Object.fromEntries(
-  Object.entries(parts).map(([id, names]) => [id, { avant: side(lang, names, 'avant'), apres: side(lang, names, 'apres') }]),
+  ['texte', 'tableau', 'etapes', 'code', 'points'].map((name) => [name, Object.fromEntries(['avant', 'apres'].map((side) => {
+    const text = read(`${lang}/${name}.${side}.md`).trim();
+    return [side, { preview: preview(text), source: source(text) }];
+  }))]),
 )]));
 
 writeFileSync(new URL('public/data.js', import.meta.url),
