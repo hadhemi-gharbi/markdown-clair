@@ -25,7 +25,9 @@ h2 { font-size: clamp(30px, 3.6vw, 48px); }
 .top { display: flex; justify-content: space-between; align-items: center; padding: 14px var(--gut); }
 .top nav { display: flex; gap: 24px; margin-left: auto; }
 .langs { display: flex; margin-left: 24px; padding: 3px; border-radius: 9px; background: var(--white); }
-.langs button { min-width: 40px; min-height: 38px; border-radius: 6px; font-size: 15px; font-weight: 600; }
+.flag { width: 21px; height: 14px; border-radius: 2px; stroke: none; stroke-linecap: butt; outline: 1px solid #1c113033; }
+.langs [aria-pressed=true] .flag { outline-color: #ffffff59; }
+.langs button { display: flex; align-items: center; gap: 7px; padding: 0 10px; min-height: 38px; border-radius: 6px; font-size: 15px; font-weight: 600; }
 .langs [aria-pressed=true] { background: var(--ink); color: #fff; }
 html:not([lang=en]) .only-en { display: none; }
 .only-en { max-width: 44ch; }
@@ -215,6 +217,7 @@ footer { background: #fff; padding: 22px var(--gut); display: flex; flex-wrap: w
   .stage .md { padding-inline: 16px; } .stage .md table { font-size: 13px; } .md th, .md td { padding-inline: 6px; }
   .picks { gap: 0 16px; font-size: 16px; } .ghost { margin-left: 0; display: block; }
 }
+@media (max-width: 480px) { .top nav { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
