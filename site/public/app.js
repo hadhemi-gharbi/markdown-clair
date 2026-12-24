@@ -268,6 +268,13 @@
     catch { say(ui.blocked, b); }
   });
 
+  $$('[data-line]').forEach((b) => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.previousElementSibling.textContent); say(ui.lineCopied, b); }
+    catch { say(ui.lineBlocked, b); }
+  }));
+  // Le lien affiché après un téléchargement ouvre la partie « zip ».
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href="#zip"]')) $('#zip').open = true; });
+
   // Langue : ?lang=en, puis le dernier choix, puis la langue du navigateur.
   const PAGE_FR = {};
   $$('[data-t]').forEach((el) => { PAGE_FR[el.dataset.t] = el.innerHTML; });
@@ -280,7 +287,7 @@
     $('meta[name=description]').content = ui.description;
     $$('[data-t]').forEach((el) => { el.innerHTML = page[el.dataset.t]; }); // textes du site, jamais d'un visiteur
     $$('[data-label]').forEach((el) => el.setAttribute('aria-label', page[el.dataset.label]));
-    $('.install .msg').textContent = '';
+    $$('.install .msg').forEach((m) => { m.textContent = ''; });
     press('[data-lang]', 'lang', to);
     if (running) scene();
     else { draw(); label(); }

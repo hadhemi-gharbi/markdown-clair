@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23cdbfff'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h9' stroke='%231c1130' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=290639f8c8">
+<link rel="stylesheet" href="style.css?v=d6f866fa67">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -143,25 +143,40 @@
 </section>
 
 <section class="install" id="installer">
-  <div class="side">
+  <div>
     <h2 data-t="instH">Installe-le dans Claude Code</h2>
-    <button class="cta" data-download><svg><use href="#i-down"/></svg><span data-t="download">Télécharger le skill</span></button>
-    <button data-t="copy" class="ghost" data-copy>Copier le fichier SKILL.md</button>
-    <p class="msg" role="status"></p>
+    <p data-t="instP">Tape ces deux commandes l'une après l'autre. Il n'y a rien à télécharger ni à ranger.</p>
+    <p data-t="instVs">Dans le panneau de VS Code, tu peux aussi le faire à la souris : tape <code>/plugins</code>, ajoute <code>hadhemi-gharbi/markdown-clair</code> dans l'onglet Marketplaces, puis clique sur Install dans l'onglet Plugins.</p>
     <p class="only-en" lang="en">The skill’s own instructions are written in French. It keeps your files in the language they are written in.</p>
   </div>
-  <ol>
-    <li><b data-t="s1">Dézippe le dossier dans tes skills personnels.</b><span data-t="s1b">Tu dois obtenir <code>~/.claude/skills/markdown-clair/SKILL.md</code></span></li>
-    <li><b data-t="s2">Appelle-le dans Claude Code.</b><span data-t="s2b">Par exemple <code>/markdown-clair remets README.md au propre</code></span></li>
-    <li><b data-t="s3">Ouvre l'aperçu dans VS Code.</b><span data-t="s3b"><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>V</kbd>, ou <kbd>Cmd</kbd> <kbd>Shift</kbd> <kbd>V</kbd> sur Mac</span></li>
-  </ol>
+  <div class="side">
+    <ol>
+      <li><b data-t="s1">Ajoute le dépôt.</b><span class="line"><code>/plugin marketplace add hadhemi-gharbi/markdown-clair</code><button data-line data-t="copyLine">Copier</button></span></li>
+      <li><b data-t="s2">Installe le skill.</b><span class="line"><code>/plugin install markdown-clair@markdown-clair</code><button data-line data-t="copyLine">Copier</button></span></li>
+      <li><b data-t="s3">Appelle-le.</b><span class="line"><code>/markdown-clair:markdown-clair</code><button data-line data-t="copyLine">Copier</button></span></li>
+    </ol>
+    <p class="msg" role="status"></p>
+  </div>
+  <details id="zip">
+    <summary data-t="zipH">Installer avec le fichier zip à la place</summary>
+    <div class="side">
+      <p data-t="zipP">Choisis une seule des deux méthodes, pour ne pas avoir le skill en double.</p>
+      <ol>
+        <li data-t="z1">Dézippe le dossier dans tes skills personnels. Tu dois obtenir <code>~/.claude/skills/markdown-clair/SKILL.md</code></li>
+        <li data-t="z2">Appelle-le avec <code>/markdown-clair</code></li>
+      </ol>
+      <button class="cta" data-download><svg><use href="#i-down"/></svg><span data-t="download">Télécharger le skill</span></button>
+      <button data-t="copy" class="ghost" data-copy>Copier le fichier SKILL.md</button>
+      <p class="msg" role="status"></p>
+    </div>
+  </details>
 </section>
 </main>
 
 <footer><p data-t="foot">Démonstration indépendante, sans lien avec Microsoft ni Anthropic. L'ordinateur portable et ses fenêtres sont dessinés.</p><a data-t="again" href="#demo">Revoir la démo</a></footer>
 
-<script src="lang.js?v=de4dcf1738"></script>
+<script src="lang.js?v=113876964f"></script>
 <script src="data.js?v=ae1f3dee7c"></script>
-<script src="app.js?v=c314ceaea2"></script>
+<script src="app.js?v=7c00125472"></script>
 </body>
 </html>

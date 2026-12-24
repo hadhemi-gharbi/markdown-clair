@@ -166,6 +166,12 @@ mark { white-space: nowrap; background: var(--bg); color: var(--ink); padding: 1
 .msg { min-height: 24px; margin-top: 6px; font-size: 15px; } .msg a { color: inherit; font-weight: 600; text-underline-offset: 3px; }
 .install ol { margin: 0; padding-left: 26px; } .install li { padding-left: 8px; } .install li + li { margin-top: 24px; }
 .install li::marker { font-weight: 700; } .install b { font-size: 20px; font-weight: 600; } .install li span { display: block; margin-top: 6px; }
+.install p + p { margin-top: 14px; } .install > div > p { max-width: 50ch; }
+.install .line { display: flex; align-items: center; gap: 12px; margin-top: 8px; padding: 6px 6px 6px 16px; border-radius: 8px; background: var(--ink); color: #fff; }
+.line code { flex: 1; } .line button { flex: none; min-height: 44px; padding: 0 14px; border-radius: 6px; background: var(--bg); color: var(--ink); font-size: 15px; font-weight: 600; } .line button:hover { background: var(--soft); }
+.install details { grid-column: 1 / -1; padding-top: 22px; border-top: 1px solid #1c113040; }
+.install summary { width: fit-content; padding: 10px 0; font-weight: 600; cursor: pointer; }
+.install details .side { padding-top: 8px; } .install details ol { margin: 14px 0 22px; } .install details li + li { margin-top: 10px; }
 .install code { font: 14px/1.6 var(--mono); overflow-wrap: anywhere; }
 kbd { font: 600 14px var(--sys); padding: 3px 8px; border: 1px solid var(--ink); border-radius: 5px; background: #fff; }
 footer { background: #fff; padding: 22px var(--gut); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 24px; font-size: 15px; }

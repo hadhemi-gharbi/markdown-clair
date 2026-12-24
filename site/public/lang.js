@@ -18,12 +18,9 @@ const PAGE_EN = {
   "keep3": "If it spots a factual mistake, it tells you instead of silently fixing it.",
   "instH": "Install it in Claude Code",
   "copy": "Copy the SKILL.md file",
-  "s1": "Unzip the folder into your personal skills.",
-  "s1b": "You should get <code>~/.claude/skills/markdown-clair/SKILL.md</code>",
-  "s2": "Call it in Claude Code.",
-  "s2b": "For example <code>/markdown-clair clean up README.md</code>",
-  "s3": "Open the preview in VS Code.",
-  "s3b": "<kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>V</kbd>, or <kbd>Cmd</kbd> <kbd>Shift</kbd> <kbd>V</kbd> on Mac",
+  "s1": "Add the repository.",
+  "s2": "Install the skill.",
+  "s3": "Call it.",
   "foot": "Independent demo, not affiliated with Microsoft or Anthropic. The laptop and its windows are drawings.",
   "again": "Back to the demo",
   "pAll": "Everything",
@@ -42,29 +39,40 @@ const PAGE_EN = {
   "lSides": "Version shown",
   "lBefore": "Answer without the skill",
   "lAfter": "Answer with the skill",
-  "tryH": "Try it on your next answer"
+  "tryH": "Try it on your next answer",
+  "instP": "Type these two commands, one after the other. There is nothing to download or put away.",
+  "instVs": "In the VS Code panel, you can also use the mouse: type <code>/plugins</code>, add <code>hadhemi-gharbi/markdown-clair</code> in the Marketplaces tab, then click Install in the Plugins tab.",
+  "copyLine": "Copy",
+  "zipH": "Install with the zip file instead",
+  "zipP": "Pick only one of the two methods, so you don’t get the skill twice.",
+  "z1": "Unzip the folder into your personal skills. You should get <code>~/.claude/skills/markdown-clair/SKILL.md</code>",
+  "z2": "Call it with <code>/markdown-clair</code>"
 };
 const UI = {
   "fr": {
     "title": "Démo markdown-clair",
     "description": "Un skill qui rend les fichiers Markdown clairs dans l'aperçu de VS Code. Démonstration sans et avec le skill.",
-    "ready": "markdown-clair.zip est prêt. <a href=\"#installer\">Voir les étapes d’installation</a>",
+    "ready": "markdown-clair.zip est prêt. <a href=\"#zip\">Voir où le ranger</a>",
     "failed": "Le téléchargement n’a pas abouti. Copie le fichier SKILL.md à la place.",
     "copied": "SKILL.md est copié. Colle-le dans ~/.claude/skills/markdown-clair/SKILL.md",
     "blocked": "La copie est bloquée par le navigateur. Télécharge le skill à la place.",
     "file": "reponse.md",
     "play": "Revoir l’animation",
-    "skip": "Passer l’animation"
+    "skip": "Passer l’animation",
+    "lineCopied": "Commande copiée.",
+    "lineBlocked": "La copie est bloquée par le navigateur. Sélectionne la commande à la main."
   },
   "en": {
     "title": "markdown-clair demo",
     "description": "A skill that makes Markdown files clear in the VS Code preview. Demo without and with the skill.",
-    "ready": "markdown-clair.zip is ready. <a href=\"#installer\">See the install steps</a>",
+    "ready": "markdown-clair.zip is ready. <a href=\"#zip\">See where to put it</a>",
     "failed": "The download did not go through. Copy the SKILL.md file instead.",
     "copied": "SKILL.md is copied. Paste it into ~/.claude/skills/markdown-clair/SKILL.md",
     "blocked": "Your browser blocked the copy. Download the skill instead.",
     "file": "answer.md",
     "play": "Replay the animation",
-    "skip": "Skip the animation"
+    "skip": "Skip the animation",
+    "lineCopied": "Command copied.",
+    "lineBlocked": "Your browser blocked the copy. Select the command by hand."
   }
 };
