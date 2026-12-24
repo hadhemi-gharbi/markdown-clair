@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23cdbfff'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h9' stroke='%231c1130' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=5e7e5d2f7e">
+<link rel="stylesheet" href="style.css?v=671033b150">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -52,8 +52,8 @@
 <section class="hero" id="demo">
   <div class="intro">
     <div>
-      <h1 data-t="h1">Tes longues réponses deviennent de vraies pages</h1>
-      <p data-t="intro">Les longues réponses de Claude Code arrivent souvent en blocs serrés. Ce skill en fait une page web simple et soignée : la conclusion d'abord, puis une forme choisie selon le contenu.</p>
+      <h1 data-t="h1">Transforme une longue réponse en page claire</h1>
+      <p data-t="intro">Ce skill pour Claude Code met la conclusion en premier, puis range le reste en tableau, en étapes ou en graphique.</p>
     </div>
     <button class="again" data-play><svg><use href="#i-again"/></svg><span></span></button>
   </div>
@@ -66,7 +66,7 @@
       <button data-pick="reunion" data-t="pFile">Un fichier .md</button>
     </div>
     <div class="opts">
-      <a class="open" target="_blank" rel="noopener" data-t="openPage">Ouvrir la page en grand</a>
+      <a class="open" target="_blank" rel="noopener" data-t="openPage">Voir en grand</a>
       <div class="switch" role="group" aria-label="Couleurs de VS Code" data-label="lTheme">
         <button data-theme-to="dark"><svg><use href="#i-moon"/></svg><span data-t="dark">Sombre</span></button>
         <button data-theme-to="light"><svg><use href="#i-sun"/></svg><span data-t="light">Clair</span></button>
@@ -124,48 +124,51 @@
   <div class="under">
     <div>
       <h2 data-t="tryH">Essaie-le sur ta prochaine réponse</h2>
-      <p class="note" data-t="note">Les deux côtés partent du même contenu, avec les mêmes chiffres. Les exemples sont inventés et préparés d'avance, avec le modèle de page du skill.</p>
+      <p class="note" data-t="note">Exemples inventés et préparés d'avance. Les deux côtés partent du même contenu.</p>
     </div>
     <div class="side">
       <a class="cta" href="markdown-clair.zip?v=8220cc2ba1" download data-download><svg><use href="#i-down"/></svg><span data-t="download">Télécharger le skill</span></a>
-      <p class="msg" role="status" data-t="oneFile">Un petit dossier à ranger, ou deux commandes à taper.</p>
+      <p class="msg" role="status" data-t="oneFile">Ou <a href="#installer">installe-le par commande</a>.</p>
     </div>
   </div>
 </section>
 
 <section class="keep" id="formes">
-  <h2 data-t="keepH">Il change la forme, jamais le fond</h2>
   <div>
-    <p data-t="keep1">Les chiffres, les liens et le code restent ceux de départ, dans ta langue.</p>
-    <p data-t="keep2">S'il manque une valeur, il ne l'invente pas : la page dit <mark>à préciser</mark>.</p>
-    <p data-t="keep3">Le chat garde son apparence habituelle. Tu y lis un résumé court, et le design est dans la page qui s'ouvre dans ton navigateur.</p>
+    <h2 data-t="keepH">Il change la forme, jamais le fond</h2>
+    <svg class="sort" viewBox="0 0 460 232" aria-hidden="true"></svg>
+  </div>
+  <div>
+    <p data-t="keep1">Les chiffres, les liens et le code ne changent pas.</p>
+    <p data-t="keep2">S'il manque une valeur, la page affiche <mark>à préciser</mark>.</p>
+    <p data-t="keep3">Le chat donne un court résumé. La page s'ouvre dans ton navigateur.</p>
   </div>
 </section>
 
 <section class="install" id="installer">
   <div>
     <h2 data-t="instH">Installe-le dans Claude Code</h2>
-    <p data-t="instP">Tape ces commandes l'une après l'autre dans Claude Code. Il n'y a rien à télécharger ni à ranger.</p>
-    <p data-t="instVs">Dans le panneau de VS Code, tu peux aussi le faire à la souris : tape <code>/plugins</code>, ajoute <code>hadhemi-gharbi/markdown-clair</code> dans l'onglet Marketplaces, puis clique sur Install dans l'onglet Plugins. Passe ensuite à l'étape 3.</p>
-    <p data-t="instUp">Tu l'as déjà ? Pour recevoir les pages, tape <code>/plugin</code>, choisis <code>markdown-clair</code> dans l'onglet Marketplaces, puis Update marketplace. Finis par <code>/reload-plugins</code>.</p>
-    <p class="only-en" lang="en">The skill’s own instructions are written in French. It keeps your files in the language they are written in.</p>
+    <p data-t="instP">Tape ces commandes dans Claude Code, l'une après l'autre.</p>
+    <p data-t="instVs">Dans le panneau de VS Code : tape <code>/plugins</code>, ajoute <code>hadhemi-gharbi/markdown-clair</code> dans l'onglet Marketplaces, puis clique sur Install dans l'onglet Plugins. Continue à l'étape 3.</p>
+    <p data-t="instUp">Pour le mettre à jour : tape <code>/plugin</code>, choisis <code>markdown-clair</code> dans l'onglet Marketplaces, puis Update marketplace. Termine par <code>/reload-plugins</code>.</p>
+    <p class="only-en" lang="en">The skill’s instructions are in French. Your files keep their own language.</p>
   </div>
   <div class="side">
     <ol>
       <li><b data-t="s1">Ajoute le dépôt.</b><span class="line"><code>/plugin marketplace add hadhemi-gharbi/markdown-clair</code><button data-line data-t="copyLine">Copier</button></span></li>
       <li><b data-t="s2">Installe le skill.</b><span class="line"><code>/plugin install markdown-clair@markdown-clair</code><button data-line data-t="copyLine">Copier</button></span></li>
-      <li><b data-t="s3">Charge-le.</b><span class="line"><code>/reload-plugins</code><button data-line data-t="copyLine">Copier</button></span><span data-t="s3b">Ou ferme Claude Code, puis rouvre-le. Tape <code>/markdown</code> : <code>markdown-clair</code> doit apparaître dans la liste.</span></li>
-      <li><b data-t="s4">Appelle-le avec ta demande.</b><span data-t="s4b">Écris ta demande sur la même ligne. Tapé seul, il n'affiche rien tout de suite : il s'applique à tes réponses suivantes.</span><span class="line"><code data-t="ex1">/markdown-clair:markdown-clair compare React, Vue et Angular : prix, difficulté, usage, puis donne les étapes pour commencer</code><button data-line data-t="copyLine">Copier</button></span><span data-t="s4c">Ou avec un de tes fichiers, pour le ranger et créer sa page :</span><span class="line"><code data-t="ex2">/markdown-clair:markdown-clair remets en forme README.md</code><button data-line data-t="copyLine">Copier</button></span></li>
+      <li><b data-t="s3">Charge-le.</b><span class="line"><code>/reload-plugins</code><button data-line data-t="copyLine">Copier</button></span><span data-t="s3b">Ou ferme et rouvre Claude Code. Tape <code>/markdown</code> : <code>markdown-clair</code> doit être dans la liste.</span></li>
+      <li><b data-t="s4">Appelle-le avec ta demande.</b><span data-t="s4b">Écris la demande sur la même ligne. Sans demande, il s'applique à tes réponses suivantes.</span><span class="line"><code data-t="ex1">/markdown-clair:markdown-clair compare React, Vue et Angular : prix, difficulté, usage, puis donne les étapes pour commencer</code><button data-line data-t="copyLine">Copier</button></span><span data-t="s4c">Pour ranger un fichier et créer sa page :</span><span class="line"><code data-t="ex2">/markdown-clair:markdown-clair remets en forme README.md</code><button data-line data-t="copyLine">Copier</button></span></li>
     </ol>
     <p class="msg" role="status"></p>
   </div>
   <details id="zip">
-    <summary data-t="zipH">Installer avec le fichier zip à la place</summary>
+    <summary data-t="zipH">Installer avec le zip</summary>
     <div class="side">
-      <p data-t="zipP">Choisis une seule des deux méthodes, pour ne pas avoir le skill en double.</p>
+      <p data-t="zipP">Choisis une seule méthode, sinon tu auras le skill en double.</p>
       <ol>
-        <li data-t="z1">Dézippe le dossier dans tes skills personnels. Tu dois obtenir <code>~/.claude/skills/markdown-clair/SKILL.md</code></li>
-        <li data-t="z2">Appelle-le avec <code>/markdown-clair</code>, suivi de ta demande.</li>
+        <li data-t="z1">Dézippe-le dans <code>~/.claude/skills/</code>. Tu dois y trouver <code>markdown-clair/SKILL.md</code>.</li>
+        <li data-t="z2">Tape <code>/markdown-clair</code>, puis ta demande.</li>
       </ol>
       <a class="cta" href="markdown-clair.zip?v=8220cc2ba1" download data-download><svg><use href="#i-down"/></svg><span data-t="download">Télécharger le skill</span></a>
       <p class="msg" role="status"></p>
@@ -174,10 +177,10 @@
 </section>
 </main>
 
-<footer><p data-t="foot">Démonstration indépendante, sans lien avec Microsoft ni Anthropic. L'ordinateur portable et ses fenêtres sont dessinés.</p><p>© 2026 <a href="https://hadhamigharbi.dev">Hadhami Gharbi</a></p><a data-t="again" href="#demo">Revoir la démo</a></footer>
+<footer><p data-t="foot">Démo indépendante, sans lien avec Microsoft ni Anthropic. L'ordinateur est dessiné.</p><p>© 2026 <a href="https://hadhamigharbi.dev">Hadhami Gharbi</a></p><a data-t="again" href="#demo">Revoir la démo</a></footer>
 
-<script src="lang.js?v=12d765e8e2"></script>
+<script src="lang.js?v=6c9e8ab5e4"></script>
 <script src="data.js?v=bd58e0b878"></script>
-<script src="app.js?v=28189e4302"></script>
+<script src="app.js?v=ac86bb92a0"></script>
 </body>
 </html>

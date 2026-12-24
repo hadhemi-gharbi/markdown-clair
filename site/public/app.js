@@ -4,6 +4,19 @@
   let pick = 'bilan', lang = 'fr', ui = UI.fr;
 
   const press = (sel, key, value) => $$(sel).forEach((b) => b.setAttribute('aria-pressed', b.dataset[key] === value));
+  // Le repère d'un groupe glisse jusqu'au bouton choisi. Un élément de la taille du groupe, découpé : rien ne se redispose.
+  const groups = [...$$('.picks, .switch, .langs')];
+  function mark() {
+    groups.forEach((g) => {
+      const b = g.querySelector('[aria-pressed=true]');
+      if (!b) return;
+      let bar = g.querySelector('.ind');
+      if (!bar) { bar = document.createElement('i'); bar.className = 'ind'; g.prepend(bar); }
+      const top = b.offsetTop - g.clientTop, line = g.classList.contains('picks');
+      const from = line ? top + b.offsetHeight - 2 : top;
+      bar.style.clipPath = `inset(${from}px ${g.clientWidth - b.offsetLeft - b.offsetWidth}px ${g.clientHeight - top - b.offsetHeight}px ${b.offsetLeft}px round ${line ? 0 : 7}px)`;
+    });
+  }
   const load = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
   const save = (key, value) => { try { localStorage.setItem(key, value); } catch { /* stockage indisponible */ } };
 
@@ -21,7 +34,7 @@
     const max = $('.page').offsetHeight - $('.view').clientHeight;
     return [...doc.querySelectorAll('section')].map((e) => Math.min(e.offsetTop * k, max));
   }
-  function openPage() {
+  function openPage(dir = 0) {
     const url = `pages/${lang}/${pick}.html`;
     $('.open').href = url;
     if (page?.getAttribute('src') === url) return;
@@ -29,6 +42,7 @@
     frame.inert = true; // la fenêtre .view défile, pas la page
     frame.title = ui.asks[pick][2];
     frame.style.width = small.matches ? '400px' : '880px';
+    frame.style.setProperty('--dx', `${dir * 90}px`);
     frame.src = url;
     page = frame;
     ready = new Promise((done) => frame.addEventListener('load', async () => {
@@ -40,7 +54,7 @@
     $('.view').scrollTop = 0;
   }
 
-  function draw() {
+  function draw(dir) {
     const [ask, request, address, file] = ui.asks[pick];
     for (const side of ['avant', 'apres']) {
       const el = $(`.${side} .reply`);
@@ -55,13 +69,26 @@
     $$('[data-request]').forEach((e) => { e.textContent = request; });
     $('[data-address]').textContent = address;
     press('[data-pick]', 'pick', pick);
-    openPage();
+    mark();
+    openPage(dir);
   }
 
   function setTheme(to) {
     win.dataset.theme = $('.web').dataset.theme = to;
     press('[data-theme-to]', 'themeTo', to);
+    mark();
   }
+  // Fondu entre deux états de la page : la langue sur toute la page, les couleurs sur l'écran du portable.
+  function swap(kind, change) {
+    if (!document.startViewTransition) return change();
+    const root = document.documentElement;
+    root.dataset.swap = kind;
+    const t = document.startViewTransition(change);
+    t.ready.catch(() => { /* un autre changement est arrivé */ });
+    t.finished.finally(() => { if (root.dataset.swap === kind && t === last) delete root.dataset.swap; });
+    last = t;
+  }
+  let last;
   function setSide(to) { // sur téléphone, une version à la fois
     win.dataset.side = to;
     press('[data-side-to]', 'sideTo', to);
@@ -196,10 +223,10 @@
   }
 
   // Un choix du visiteur : le même geste, en court.
-  function choose() {
+  function choose(dir) {
     finish();
     lead = 0;
-    draw();
+    draw(dir);
     show();
     if (calm.matches) return;
     const total = 1300 + PAN;
@@ -227,9 +254,18 @@
   const now = new Date();
   $('.panel time').textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
 
-  $$('[data-pick]').forEach((b) => b.addEventListener('click', () => { pick = b.dataset.pick; choose(); }));
+  $$('[data-pick]').forEach((b) => b.addEventListener('click', () => {
+    const names = [...$$('[data-pick]')].map((x) => x.dataset.pick), dir = Math.sign(names.indexOf(b.dataset.pick) - names.indexOf(pick));
+    pick = b.dataset.pick;
+    choose(dir);
+  }));
   $$('[data-side-to]').forEach((b) => b.addEventListener('click', () => { finish(); setSide(b.dataset.sideTo); }));
-  $$('[data-theme-to]').forEach((b) => b.addEventListener('click', () => { setTheme(b.dataset.themeTo); save('theme', b.dataset.themeTo); show(); }));
+  $$('[data-theme-to]').forEach((b) => b.addEventListener('click', () => {
+    if (b.getAttribute('aria-pressed') === 'true') return;
+    swap('theme', () => setTheme(b.dataset.themeTo));
+    save('theme', b.dataset.themeTo);
+    show();
+  }));
   $('[data-play]').addEventListener('click', () => {
     if (running) return finish();
     if (!calm.matches) scene();
@@ -238,7 +274,7 @@
   calm.addEventListener('change', finish);
   small.addEventListener('change', () => { finish(); fit(); });
   let width = innerWidth;
-  addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; finish(); fit(); } });
+  addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; finish(); fit(); mark(); } });
   ['wheel', 'pointerdown', 'keydown'].forEach((e) => $('.view').addEventListener(e, grab, { passive: true }));
   // Hors de l'écran, la scène attend.
   new IntersectionObserver(([e]) => {
@@ -250,8 +286,18 @@
   const say = (t, near) => { near.closest('.side').querySelector('.msg').innerHTML = t; };
 
   $$('[data-download]').forEach((b) => b.addEventListener('click', () => say(ui.ready, b)));
+  // Copie réussie : une coche se dessine à la place du mot, puis le mot revient.
+  const timers = new Map();
+  function done(b) {
+    const word = () => { b.textContent = lang === 'fr' ? PAGE_FR.copyLine : PAGE_EN.copyLine; b.style.minWidth = ''; b.parentElement.classList.remove('ok'); };
+    clearTimeout(timers.get(b));
+    if (!b.parentElement.classList.contains('ok')) b.style.minWidth = `${b.offsetWidth}px`;
+    b.parentElement.classList.add('ok');
+    b.innerHTML = `<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span class="hide">${ui.lineCopied}</span>`;
+    timers.set(b, setTimeout(word, 1800));
+  }
   $$('[data-line]').forEach((b) => b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(b.previousElementSibling.textContent); say(ui.lineCopied, b); }
+    try { await navigator.clipboard.writeText(b.previousElementSibling.textContent); say(ui.lineCopied, b); done(b); }
     catch { say(ui.lineBlocked, b); }
   }));
   // Le lien affiché après un téléchargement ouvre la partie « zip ».
@@ -270,15 +316,79 @@
     $$('[data-t]').forEach((el) => { el.innerHTML = text[el.dataset.t]; }); // textes du site, jamais d'un visiteur
     $$('[data-label]').forEach((el) => el.setAttribute('aria-label', text[el.dataset.label]));
     $$('.install .msg').forEach((m) => { m.textContent = ''; });
+    timers.forEach((t, b) => { clearTimeout(t); b.style.minWidth = ''; b.parentElement.classList.remove('ok'); });
     press('[data-lang]', 'lang', to);
     if (running) scene();
     else { draw(); label(); }
   }
-  $$('[data-lang]').forEach((b) => b.addEventListener('click', () => { setLang(b.dataset.lang); save('lang', lang); }));
+  $$('[data-lang]').forEach((b) => b.addEventListener('click', () => {
+    if (b.dataset.lang === lang) return;
+    swap('lang', () => setLang(b.dataset.lang));
+    save('lang', b.dataset.lang);
+  }));
 
   const known = (l) => (l === 'fr' || l === 'en' ? l : null);
   setTheme(load('theme') === 'light' ? 'light' : 'dark');
   setLang(known(new URLSearchParams(location.search).get('lang')) || known(load('lang')) || (/^fr/i.test(navigator.language) ? 'fr' : 'en'));
   setSide('apres');
   if (!calm.matches) scene();
+
+  // « La forme, jamais le fond » : les mêmes morceaux, d'abord en bloc serré, puis rangés. [x, y, largeur, ton]
+  const PIECES = [
+    [0, 0, 168, 2], [0, 40, 74, 1], [150, 40, 52, 1], [270, 40, 60, 1], [0, 66, 96, 0], [150, 66, 64, 0], [270, 66, 38, 0], [0, 92, 60, 0], [150, 92, 88, 0], [270, 92, 46, 0],
+    [0, 134, 14, 2], [26, 134, 190, 0], [0, 160, 14, 2], [26, 160, 142, 0], [0, 186, 14, 2], [26, 186, 214, 0],
+    [340, 40, 26, 2], [340, 66, 70, 2], [340, 92, 112, 2], [270, 134, 182, 1], [270, 160, 120, 0], [270, 186, 156, 0],
+  ];
+  const ORDER = [11, 4, 17, 8, 1, 20, 10, 15, 6, 3, 18, 13, 2, 21, 12, 9, 0, 5, 16, 7, 19, 14];
+  const sort = $('.sort');
+  sort.innerHTML = PIECES.map(([x, y, w, tone]) => `<rect class="t${tone}" x="${x}" y="${y}" width="${w}" height="14" rx="4"/>`).join('');
+  const dense = [];
+  ORDER.reduce(([x, y], i) => {
+    const w = PIECES[i][2];
+    if (x + w > 452) { x = 0; y += 20; }
+    dense[i] = `translate(${x - PIECES[i][0]}px, ${y - PIECES[i][1]}px)`;
+    return [x + w + 7, y];
+  }, [0, 24]);
+  const tidy = () => [...sort.children].forEach((r, i) => {
+    const wait = 350 + ORDER.indexOf(i) * 28;
+    r.animate([{ transform: dense[i] }, { transform: 'none' }], { duration: 900, delay: wait, easing: INOUT, fill: 'backwards' });
+    r.animate([{ fill: '#b9add6' }, {}], { duration: 500, delay: wait + 500, fill: 'backwards' });
+  });
+
+  // Les titres arrivent mot par mot ; le texte d'origine revient à la fin.
+  function words(el) {
+    const html = el.innerHTML;
+    el.innerHTML = html.split(' ').map((w) => `<span class="word"><span>${w}</span></span>`).join(' ');
+    const all = [...el.querySelectorAll('.word > span')].map((w, i) => w.animate([{ transform: 'translateY(105%)' }, { transform: 'none' }], { duration: 700, delay: i * 45, easing: OUT, fill: 'backwards' }).finished);
+    Promise.all(all).then(() => { if (el.querySelector('.word')) el.innerHTML = html; }, () => {});
+  }
+  const rise = (el, delay = 0) => el.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay, easing: OUT, fill: 'backwards' });
+
+  // Au défilement, chaque bloc a une seule entrée. Sans script ou avec les animations réduites, tout est déjà là.
+  if (!calm.matches) {
+    words($('h1'));
+    rise($('.intro p'), 180);
+    const enter = new Map([
+      ...[...$$('.under h2, .keep h2, .install h2')].map((e) => [e, () => words(e)]),
+      [sort, tidy],
+      ...[...$$('.keep p')].map((e, i) => [e, () => rise(e, i * 70)]),
+      ...[...$$('.install > .side > ol > li')].map((e) => [e, () => {
+        rise(e);
+        e.querySelectorAll('.line').forEach((l, i) => l.animate([{ clipPath: 'inset(0 100% 0 0 round 8px)' }, { clipPath: 'inset(0 0 0 0 round 8px)' }], { duration: 650, delay: 120 + i * 120, easing: OUT, fill: 'backwards' }));
+      }]),
+    ]);
+    const io = new IntersectionObserver((list) => list.forEach(({ target, isIntersecting, boundingClientRect: r }) => {
+      if (!isIntersecting && r.top > 0) return;
+      io.unobserve(target);
+      target.classList.remove('wait');
+      if (isIntersecting && !calm.matches) enter.get(target)();
+    }), { rootMargin: '0px 0px -10% 0px' });
+    enter.forEach((_, el) => {
+      if (el.getBoundingClientRect().top < innerHeight) return;
+      el.classList.add('wait');
+      io.observe(el);
+    });
+    document.addEventListener('focusin', (e) => e.target.closest('.wait')?.classList.remove('wait'));
+  }
+  document.fonts.ready.then(mark);
 }
