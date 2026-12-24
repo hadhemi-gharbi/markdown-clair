@@ -29,57 +29,61 @@
 <header class="top">
   <a class="mark" href="#demo">markdown-clair</a>
   <nav aria-label="Sections">
-    <a href="#formes">Ce qu'il change</a>
-    <a href="#installer">Installer</a>
+    <a data-t="navForms" href="#formes">Ce qu'il change</a>
+    <a data-t="navInstall" href="#installer">Installer</a>
   </nav>
+  <div class="langs" role="group" aria-label="Langue / Language">
+    <button data-lang="fr" lang="fr" aria-label="Français">FR</button>
+    <button data-lang="en" lang="en" aria-label="English">EN</button>
+  </div>
 </header>
 
 <main>
 <section class="hero" id="demo">
   <div class="intro">
-    <h1>Ton Markdown, enfin agréable à lire</h1>
+    <h1 data-t="h1">Ton Markdown, enfin agréable à lire</h1>
     <div>
-      <p>markdown-clair est un skill pour Claude Code. Il range tes fichiers et tes réponses en vrais tableaux, listes et titres, prêts pour l'aperçu de VS Code.</p>
-      <button class="cta" data-download><svg><use href="#i-down"/></svg>Télécharger le skill</button>
+      <p data-t="intro">markdown-clair est un skill pour Claude Code. Il range tes fichiers et tes réponses en vrais tableaux, listes et titres, prêts pour l'aperçu de VS Code.</p>
+      <button class="cta" data-download><svg><use href="#i-down"/></svg><span data-t="download">Télécharger le skill</span></button>
     </div>
   </div>
 
   <div class="bar">
-    <div class="picks" role="group" aria-label="Choisir un exemple">
-      <button data-demo="0">Un README</button>
-      <button data-demo="1">Un compte rendu</button>
-      <button data-demo="2">Un tableau trop large</button>
+    <div class="picks" role="group" aria-label="Choisir un exemple" data-label="lPick">
+      <button data-t="pick0" data-demo="0">Un README</button>
+      <button data-t="pick1" data-demo="1">Un compte rendu</button>
+      <button data-t="pick2" data-demo="2">Un tableau trop large</button>
     </div>
-    <div class="switch" role="group" aria-label="Comparer le résultat">
-      <button data-side="avant">Sans le skill</button>
-      <button data-side="apres">Avec le skill</button>
+    <div class="switch" role="group" aria-label="Comparer le résultat" data-label="lCompare">
+      <button data-t="without" data-side="avant">Sans le skill</button>
+      <button data-t="with" data-side="apres">Avec le skill</button>
     </div>
   </div>
 
-  <div class="win" role="region" aria-label="Démonstration dans une fenêtre de type VS Code">
-    <div class="title"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="search"><svg><use href="#i-search"/></svg>mon-projet</span></div>
+  <div class="win" role="region" aria-label="Démonstration dans une fenêtre de type VS Code" data-label="lWin">
+    <div class="title"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="search"><svg><use href="#i-search"/></svg><span data-t="project">mon-projet</span></span></div>
     <div class="work">
       <div class="activity" aria-hidden="true">
         <svg class="on"><use href="#i-files"/></svg><svg><use href="#i-search"/></svg><svg><use href="#i-branch"/></svg><svg><use href="#i-blocks"/></svg>
       </div>
       <div class="explorer">
-        <p>Explorateur</p>
-        <p class="root">mon-projet</p>
-        <button data-demo="0"><svg><use href="#i-file"/></svg>README.md</button>
-        <button data-demo="1"><svg><use href="#i-file"/></svg>reunion.md</button>
-        <button data-demo="2"><svg><use href="#i-file"/></svg>offres.md</button>
+        <p data-t="explorer">Explorateur</p>
+        <p class="root" data-t="project">mon-projet</p>
+        <button data-demo="0"><svg><use href="#i-file"/></svg><span data-name="0">README.md</span></button>
+        <button data-demo="1"><svg><use href="#i-file"/></svg><span data-name="1">reunion.md</span></button>
+        <button data-demo="2"><svg><use href="#i-file"/></svg><span data-name="2">offres.md</span></button>
       </div>
       <div class="editor">
-        <div class="tabs" role="group" aria-label="Affichage du fichier">
-          <button data-view="preview"><svg><use href="#i-eye"/></svg><span>Aperçu <span data-file>README.md</span></span></button>
+        <div class="tabs" role="group" aria-label="Affichage du fichier" data-label="lView">
+          <button data-view="preview"><svg><use href="#i-eye"/></svg><span><span data-t="preview">Aperçu</span> <span data-file>README.md</span></span></button>
           <button data-view="source"><svg><use href="#i-file"/></svg><span data-file>README.md</span></button>
         </div>
         <div class="stage" data-view="preview" data-rest="avant">
-          <div class="sheet" tabindex="0" aria-label="Contenu du fichier">
+          <div class="sheet" tabindex="0" aria-label="Contenu du fichier" data-label="lSheet">
             <div class="layer avant"></div>
             <div class="layer apres"></div>
           </div>
-          <div class="cut" role="slider" tabindex="0" aria-label="Part du fichier montrée avec le skill" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span><svg><use href="#i-grip"/></svg></span></div>
+          <div class="cut" role="slider" tabindex="0" aria-label="Part du fichier montrée avec le skill" data-label="lCut" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span><svg><use href="#i-grip"/></svg></span></div>
         </div>
       </div>
       <div class="chat">
@@ -87,61 +91,63 @@
         <div class="log" aria-live="polite"></div>
         <div class="ask">
           <div class="typed"></div>
-          <button class="send" aria-label="Rejouer la démonstration"><svg><use href="#i-replay"/></svg><span>Rejouer</span></button>
+          <button class="send" aria-label="Rejouer la démonstration" data-label="lReplay"><svg><use href="#i-replay"/></svg><span data-t="replay">Rejouer</span></button>
         </div>
       </div>
     </div>
     <div class="status"><span><svg><use href="#i-branch"/></svg>main</span><span class="r"><span data-count></span><span>UTF-8</span><span>Markdown</span></span></div>
   </div>
-  <p class="note">Fais glisser la barre violette pour comparer. Les fichiers et les réponses sont des exemples écrits d'avance en suivant les règles du skill.</p>
+  <p data-t="note" class="note">Fais glisser la barre violette pour comparer. Les fichiers et les réponses sont des exemples écrits d'avance en suivant les règles du skill.</p>
 </section>
 
 <section class="forms" id="formes">
-  <h2>C'est le contenu qui choisit sa forme</h2>
+  <h2 data-t="formsH">C'est le contenu qui choisit sa forme</h2>
   <div class="pair">
-    <div><h3>Tu compares, il fait un tableau</h3><p class="raw">accueil 120 ms en local, 340 ms en prod. recherche 95 ms en local, 1210 ms en prod.</p></div>
-    <div class="md"><table><thead><tr><th>Page</th><th class="n">Local (ms)</th><th class="n">Prod (ms)</th></tr></thead><tbody><tr><td>Accueil</td><td class="n">120</td><td class="n">340</td></tr><tr><td>Recherche</td><td class="n">95</td><td class="n">1210</td></tr></tbody></table></div>
+    <div><h3 data-t="p1h">Tu compares, il fait un tableau</h3><p data-t="p1r" class="raw">accueil 120 ms en local, 340 ms en prod. recherche 95 ms en local, 1210 ms en prod.</p></div>
+    <div data-t="p1o" class="md"><table><thead><tr><th>Page</th><th class="n">Local (ms)</th><th class="n">Prod (ms)</th></tr></thead><tbody><tr><td>Accueil</td><td class="n">120</td><td class="n">340</td></tr><tr><td>Recherche</td><td class="n">95</td><td class="n">1210</td></tr></tbody></table></div>
   </div>
   <div class="pair">
-    <div><h3>Tu expliques des étapes, il les numérote</h3><p class="raw">d'abord cloner le dépôt puis installer avec pnpm install et après lancer pnpm dev</p></div>
-    <div class="md"><ol><li>Cloner le dépôt.</li><li>Installer avec <code>pnpm install</code>.</li><li>Lancer <code>pnpm dev</code>.</li></ol></div>
+    <div><h3 data-t="p2h">Tu expliques des étapes, il les numérote</h3><p data-t="p2r" class="raw">d'abord cloner le dépôt puis installer avec pnpm install et après lancer pnpm dev</p></div>
+    <div data-t="p2o" class="md"><ol><li>Cloner le dépôt.</li><li>Installer avec <code>pnpm install</code>.</li><li>Lancer <code>pnpm dev</code>.</li></ol></div>
   </div>
   <div class="pair">
-    <div><h3>Tu préviens d'un risque, il le détache</h3><p class="raw">Attention ne pas utiliser npm sinon le fichier de verrouillage est cassé!!</p></div>
-    <div class="md"><blockquote><strong>Attention :</strong> ne pas utiliser <code>npm</code>, sinon le fichier de verrouillage est cassé.</blockquote></div>
+    <div><h3 data-t="p3h">Tu préviens d'un risque, il le détache</h3><p data-t="p3r" class="raw">Attention ne pas utiliser npm sinon le fichier de verrouillage est cassé!!</p></div>
+    <div data-t="p3o" class="md"><blockquote><strong>Attention :</strong> ne pas utiliser <code>npm</code>, sinon le fichier de verrouillage est cassé.</blockquote></div>
   </div>
   <div class="pair">
-    <div><h3>Tu réponds en deux phrases, il n'ajoute rien</h3><p class="raw">Oui, le port est libre. Tu peux lancer le serveur.</p></div>
-    <div class="md"><p>Oui, le port est libre. Tu peux lancer le serveur.</p></div>
+    <div><h3 data-t="p4h">Tu réponds en deux phrases, il n'ajoute rien</h3><p data-t="p4r" class="raw">Oui, le port est libre. Tu peux lancer le serveur.</p></div>
+    <div data-t="p4o" class="md"><p>Oui, le port est libre. Tu peux lancer le serveur.</p></div>
   </div>
 </section>
 
 <section class="keep">
-  <h2>Il change la forme, jamais le fond</h2>
+  <h2 data-t="keepH">Il change la forme, jamais le fond</h2>
   <div>
-    <p>Les chiffres, les liens et le code restent ceux de ton fichier, dans ta langue et avec tes mots.</p>
-    <p>S'il manque une valeur, il ne l'invente pas : la case dit <mark>non mesuré</mark> ou <mark>à préciser</mark>.</p>
-    <p>S'il voit une erreur de fond, il te la signale au lieu de la corriger en silence.</p>
+    <p data-t="keep1">Les chiffres, les liens et le code restent ceux de ton fichier, dans ta langue et avec tes mots.</p>
+    <p data-t="keep2">S'il manque une valeur, il ne l'invente pas : la case dit <mark>non mesuré</mark> ou <mark>à préciser</mark>.</p>
+    <p data-t="keep3">S'il voit une erreur de fond, il te la signale au lieu de la corriger en silence.</p>
   </div>
 </section>
 
 <section class="install" id="installer">
   <div>
-    <h2>Installe-le dans Claude Code</h2>
-    <button class="cta" data-download><svg><use href="#i-down"/></svg>Télécharger le skill</button>
-    <button class="ghost" data-copy>Copier le fichier SKILL.md</button>
+    <h2 data-t="instH">Installe-le dans Claude Code</h2>
+    <button class="cta" data-download><svg><use href="#i-down"/></svg><span data-t="download">Télécharger le skill</span></button>
+    <button data-t="copy" class="ghost" data-copy>Copier le fichier SKILL.md</button>
     <p class="msg" role="status"></p>
+    <p class="only-en" lang="en">The skill’s own instructions are written in French. It keeps your files in the language they are written in.</p>
   </div>
   <ol>
-    <li><b>Dézippe le dossier dans tes skills personnels.</b><span>Tu dois obtenir <code>~/.claude/skills/markdown-clair/SKILL.md</code></span></li>
-    <li><b>Appelle-le dans Claude Code.</b><span>Par exemple <code>/markdown-clair remets README.md au propre</code></span></li>
-    <li><b>Ouvre l'aperçu dans VS Code.</b><span><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>V</kbd>, ou <kbd>Cmd</kbd> <kbd>Shift</kbd> <kbd>V</kbd> sur Mac</span></li>
+    <li><b data-t="s1">Dézippe le dossier dans tes skills personnels.</b><span data-t="s1b">Tu dois obtenir <code>~/.claude/skills/markdown-clair/SKILL.md</code></span></li>
+    <li><b data-t="s2">Appelle-le dans Claude Code.</b><span data-t="s2b">Par exemple <code>/markdown-clair remets README.md au propre</code></span></li>
+    <li><b data-t="s3">Ouvre l'aperçu dans VS Code.</b><span data-t="s3b"><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>V</kbd>, ou <kbd>Cmd</kbd> <kbd>Shift</kbd> <kbd>V</kbd> sur Mac</span></li>
   </ol>
 </section>
 </main>
 
-<footer><p>Démonstration indépendante, sans lien avec Microsoft ni Anthropic. La fenêtre est une reproduction.</p><a href="#demo">Revoir la démo</a></footer>
+<footer><p data-t="foot">Démonstration indépendante, sans lien avec Microsoft ni Anthropic. La fenêtre est une reproduction.</p><a data-t="again" href="#demo">Revoir la démo</a></footer>
 
+<script src="lang.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
 </body>

@@ -2,7 +2,7 @@
   const $ = (s) => document.querySelector(s), $$ = (s) => document.querySelectorAll(s);
   const stage = $('.stage'), sheet = $('.sheet'), cut = $('.cut'), log = $('.log'), typed = $('.typed');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  let current = 0, view = 'preview', run = 0;
+  let current = 0, view = 'preview', run = 0, lang = 'fr', ui = UI.fr, demos = DEMOS.fr;
 
   const press = (sel, key, value) => $$(sel).forEach((b) => b.setAttribute('aria-pressed', b.dataset[key] === String(value)));
 
@@ -20,13 +20,13 @@
     stage.style.setProperty('--cut', p + '%');
     cut.setAttribute('aria-valuenow', Math.round(p));
     press('[data-side]', 'side', p >= 50 ? 'apres' : 'avant');
-    $('[data-count]').textContent = (p >= 50 ? DEMOS[current].newLines : DEMOS[current].lines) + ' lignes';
+    $('[data-count]').textContent = (p >= 50 ? demos[current].newLines : demos[current].lines) + ' ' + ui.lines;
     if (!mode || calm.matches || Math.abs(from - p) < .1) rest(p);
   }
   stage.addEventListener('transitionend', (e) => { if (e.propertyName === '--cut') rest(+cut.getAttribute('aria-valuenow')); });
 
   function draw() {
-    const d = DEMOS[current];
+    const d = demos[current];
     for (const side of ['avant', 'apres']) {
       const el = $('.layer.' + side);
       el.className = `layer ${side} ${view === 'preview' ? 'md' : 'src'}`;
@@ -34,6 +34,7 @@
     }
     sheet.querySelectorAll('a').forEach((a) => a.removeAttribute('href'));
     $$('[data-file]').forEach((f) => { f.textContent = d.file; });
+    $$('[data-name]').forEach((n) => { n.textContent = demos[n.dataset.name].file; });
     press('[data-demo]', 'demo', current);
     press('[data-view]', 'view', view);
     sheet.scrollTop = 0;
@@ -50,18 +51,18 @@
   }
 
   function finish() { // état final, sans animation
-    const d = DEMOS[current];
+    const d = demos[current];
     run++;
     log.replaceChildren(); typed.textContent = ''; typed.classList.remove('on');
     add('me', d.prompt);
-    add('step', 'Skill markdown-clair');
-    add('step', `Lecture de ${d.file}`, `${d.lines} lignes`);
-    add('step', `Modification de ${d.file}`, `${d.newLines} lignes`);
+    add('step', ui.skill);
+    add('step', `${ui.read} ${d.file}`, `${d.lines} ${ui.lines}`);
+    add('step', `${ui.edit} ${d.file}`, `${d.newLines} ${ui.lines}`);
     add('step say', d.reply);
   }
 
   async function play() {
-    const d = DEMOS[current], id = ++run;
+    const d = demos[current], id = ++run;
     const wait = (ms) => new Promise((ok, stop) => setTimeout(() => (id === run ? ok() : stop(id)), ms));
     log.replaceChildren(); typed.textContent = '';
     sheet.scrollTop = 0;
@@ -74,14 +75,14 @@
       await wait(320);
       typed.textContent = ''; typed.classList.remove('on');
       add('me', d.prompt);
-      let w = add('step wait', 'Réflexion…');
+      let w = add('step wait', ui.think);
       await wait(650); w.remove();
-      add('step', 'Skill markdown-clair');
+      add('step', ui.skill);
       await wait(420);
-      add('step', `Lecture de ${d.file}`, `${d.lines} lignes`);
-      w = add('step wait', 'Mise en forme…');
+      add('step', `${ui.read} ${d.file}`, `${d.lines} ${ui.lines}`);
+      w = add('step wait', ui.format);
       await wait(750); w.remove();
-      add('step', `Modification de ${d.file}`, `${d.newLines} lignes`);
+      add('step', `${ui.edit} ${d.file}`, `${d.newLines} ${ui.lines}`);
       setCut(100, 'run');
       await wait(1150);
       add('step say', d.reply);
@@ -137,13 +138,43 @@
         document.body.append(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(a.href), 10000);
       }
-      say('Le fichier markdown-clair.zip est prêt.');
-    } catch { say('Le téléchargement n’a pas abouti. Copie le fichier SKILL.md à la place.'); }
+      say(ui.ready);
+    } catch { say(ui.failed); }
   }));
   $('[data-copy]').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(SKILL); say('SKILL.md est copié. Colle-le dans ~/.claude/skills/markdown-clair/SKILL.md'); }
-    catch { say('La copie est bloquée par le navigateur. Télécharge le skill à la place.'); }
+    try { await navigator.clipboard.writeText(SKILL); say(ui.copied); }
+    catch { say(ui.blocked); }
   });
 
-  draw(); setCut(0); play();
+  // Langue : ?lang=en, puis le dernier choix, puis la langue du navigateur.
+  const PAGE_FR = {};
+  $$('[data-t]').forEach((el) => { PAGE_FR[el.dataset.t] = el.innerHTML; });
+  $$('[data-label]').forEach((el) => { PAGE_FR[el.dataset.label] = el.getAttribute('aria-label'); });
+  function setLang(to) {
+    lang = to; ui = UI[to]; demos = DEMOS[to];
+    const page = to === 'fr' ? PAGE_FR : PAGE_EN;
+    document.documentElement.lang = to;
+    document.title = ui.title;
+    $('meta[name=description]').content = ui.description;
+    $$('[data-t]').forEach((el) => { el.innerHTML = page[el.dataset.t]; }); // textes du site, jamais d'un visiteur
+    $$('[data-label]').forEach((el) => el.setAttribute('aria-label', page[el.dataset.label]));
+    typed.dataset.ask = ui.ask;
+    say('');
+    press('[data-lang]', 'lang', to);
+    draw();
+  }
+  $$('[data-lang]').forEach((b) => b.addEventListener('click', () => {
+    if (b.dataset.lang === lang) return;
+    const part = log.querySelector('.say') ? +cut.getAttribute('aria-valuenow') : 100;
+    setLang(b.dataset.lang);
+    finish();
+    setCut(part);
+    try { localStorage.setItem('lang', lang); } catch { /* stockage indisponible */ }
+  }));
+  const known = (l) => (l === 'fr' || l === 'en' ? l : null);
+  let saved = null;
+  try { saved = localStorage.getItem('lang'); } catch { /* stockage indisponible */ }
+  setLang(known(new URLSearchParams(location.search).get('lang')) || known(saved) || (/^fr/i.test(navigator.language) ? 'fr' : 'en'));
+
+  setCut(0); play();
 }
