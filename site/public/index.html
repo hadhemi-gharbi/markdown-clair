@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23cdbfff'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h9' stroke='%231c1130' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=671033b150">
+<link rel="stylesheet" href="style.css?v=23db5ee391">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -31,6 +31,7 @@
     <symbol id="i-grid" viewBox="0 0 24 24"><path d="M5 5h4v4H5zM15 5h4v4h-4zM5 15h4v4H5zM15 15h4v4h-4z"/></symbol>
     <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 10c5-5 13-5 18 0M6.50 13.5c3-3 8-3 11 0M10 17c1-1 3-1 4 0"/></symbol>
     <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.50 9.5zM15.50 9c1.50 2 1.50 4 0 6M18.50 6.5c3 3.50 3 7.50 0 11"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V5M5.5 11.5 12 5l6.5 6.5"/></symbol>
     <symbol id="i-skip" viewBox="0 0 24 24"><path d="m6 6 9 6-9 6zM18 6v12"/></symbol>
     <symbol id="i-again" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.2-5.100M5 4v4.5h4.5"/></symbol>
   </defs>
@@ -52,7 +53,7 @@
 <section class="hero" id="demo">
   <div class="intro">
     <div>
-      <h1 data-t="h1">Transforme une longue réponse en page claire</h1>
+      <h1 data-t="h1" tabindex="-1">Transforme une longue réponse en page claire</h1>
       <p data-t="intro">Ce skill pour Claude Code met la conclusion en premier, puis range le reste en tableau, en étapes ou en graphique.</p>
     </div>
     <button class="again" data-play><svg><use href="#i-again"/></svg><span></span></button>
@@ -178,9 +179,10 @@
 </main>
 
 <footer><p data-t="foot">Démo indépendante, sans lien avec Microsoft ni Anthropic. L'ordinateur est dessiné.</p><p>© 2026 <a href="https://hadhamigharbi.dev">Hadhami Gharbi</a></p><a data-t="again" href="#demo">Revoir la démo</a></footer>
+<button class="up" type="button"><svg aria-hidden="true"><use href="#i-up"/></svg><span data-t="up">Remonter en haut</span></button>
 
-<script src="lang.js?v=6c9e8ab5e4"></script>
+<script src="lang.js?v=8b86a4080b"></script>
 <script src="data.js?v=bd58e0b878"></script>
-<script src="app.js?v=ac86bb92a0"></script>
+<script src="app.js?v=0f5880be64"></script>
 </body>
 </html>

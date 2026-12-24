@@ -391,4 +391,11 @@
     document.addEventListener('focusin', (e) => e.target.closest('.wait')?.classList.remove('wait'));
   }
   document.fonts.ready.then(mark);
+
+  // Remonter en haut : visible dès que la démo est passée. Le focus revient au titre, la démo ne repart pas.
+  const up = $('.up');
+  const near = () => up.classList.toggle('on', scrollY > innerHeight * .6);
+  addEventListener('scroll', near, { passive: true });
+  up.addEventListener('click', () => { $('h1').focus({ preventScroll: true }); scrollTo({ top: 0 }); });
+  near();
 }

@@ -34,6 +34,7 @@ const PAGE_EN = {
   "ex1": "/markdown-clair:markdown-clair compare React, Vue and Angular: price, difficulty, use, then give the steps to get started",
   "s4c": "To tidy a file and create its page:",
   "ex2": "/markdown-clair:markdown-clair tidy up README.md",
+  "up": "Back to top",
   "foot": "Independent demo, not affiliated with Microsoft or Anthropic. The computer is a drawing.",
   "again": "Back to the demo",
   "lTheme": "VS Code colors",
