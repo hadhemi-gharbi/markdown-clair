@@ -14,11 +14,28 @@ Le texte de l'image : [avant](exemples/reponse-avant.md) et [après](exemples/re
 
 Les deux fichiers de l'image : [avant](exemples/avant.md) et [après](exemples/apres.md).
 
-## Télécharger
+## Installer
+
+### Par commande
+
+Dans une conversation, taper ces deux lignes l'une après l'autre :
+
+```text
+/plugin marketplace add hadhemi-gharbi/markdown-clair
+/plugin install markdown-clair@markdown-clair
+```
+
+Dans le panneau de VS Code, taper `/plugins`, ajouter `hadhemi-gharbi/markdown-clair` dans l'onglet « Marketplaces », puis cliquer sur « Install » dans l'onglet « Plugins ».
+
+La commande du skill devient alors `/markdown-clair:markdown-clair`.
+
+### Avec le zip
 
 1. Ouvrir [markdown-clair.zip](markdown-clair.zip) et cliquer sur le bouton de téléchargement.
 2. Garder le fichier tel quel, sans le décompresser.
 3. L'importer depuis la page des plugins de son compte, avec « Upload plugin ».
+
+Choisir une seule des deux méthodes, pour ne pas avoir le skill en double.
 
 ## Utiliser
 
