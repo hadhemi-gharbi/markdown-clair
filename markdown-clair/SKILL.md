@@ -1,144 +1,171 @@
 ---
 name: markdown-clair
-description: "Met en forme les réponses du chat dans VS Code et les fichiers .md : résumé, titres, tableaux courts, listes, code. À utiliser pour toute réponse longue, avec /markdown-clair ou « rends ça joli »."
+description: "Transforme une réponse longue (bilan, comparaison, guide) ou un fichier .md en page web mise en scène comme une affiche, et range le Markdown. Avec /markdown-clair, « rends ça joli » ou « fais-en une page »."
+metadata:
+  author: Hadhami Gharbi
 ---
 
 # Markdown clair
 
-Objectif : un texte organisé comme un bon fichier `.md`, agréable à lire dans le panneau de discussion de VS Code et dans l'aperçu Markdown, et encore lisible en texte brut.
+Le résultat principal est une page HTML très dessinée, ouverte dans le navigateur : titre géant, bandes de couleur, formes choisies selon le contenu. Le chat, lui, reste court.
 
-Avec un fichier ou un texte fourni, le remettre en forme. Sans rien de fourni, appliquer ces règles à toutes les réponses suivantes et aux fichiers `.md` de la conversation, sans attendre qu'on le redemande.
+## Quand faire une page
 
-## Choisir la forme
+| La demande                                      | Le résultat                              |
+| :---------------------------------------------- | :--------------------------------------- |
+| Un bilan, une comparaison, un guide, un rapport | Une page et un résumé court dans le chat |
+| Un fichier `.md` à rendre joli                  | Le fichier rangé, et une page à côté     |
+| Un fichier `.md` à transformer en page          | La page seule, sans toucher au fichier   |
+| Une question simple, une réponse courte         | Quelques phrases dans le chat, sans page |
 
-Partir du contenu, pas de la décoration :
+Sans rien de fourni avec la commande, appliquer ce tableau à toutes les réponses suivantes de la conversation. Si la personne ne veut pas de page, suivre seulement les règles « Markdown » plus bas.
 
-| Le contenu                                    | La forme                          |
-| :-------------------------------------------- | :-------------------------------- |
-| Plusieurs éléments comparés, mêmes critères   | Tableau                           |
-| Étapes à suivre dans l'ordre                  | Liste numérotée                   |
-| Éléments sans ordre, une idée chacun          | Liste à puces                     |
-| Un raisonnement, une explication              | Paragraphes courts                |
-| Commande, code, configuration, sortie console | Bloc de code avec son langage     |
-| Un avertissement à ne pas manquer             | Citation qui commence par du gras |
-| Un enchaînement avec des branches             | Schéma `mermaid`, sur demande     |
+## Fabriquer la page
 
-Une réponse de quelques phrases reste en phrases : ni titre, ni tableau, ni liste.
+Le dossier `modele`, à côté de ce fichier, contient le début et la fin de la page : styles, polices, script. **Ne pas lire `debut.html`** : il contient des polices encodées, très longues. Ne pas réécrire ses styles non plus.
 
-## Règles générales
+1. Écrire seulement le contenu, un `<header>` puis des `<section>`, dans `contenu.html`, dans un nouveau dossier temporaire.
+2. Assembler, en remplaçant `SKILL` par le dossier de ce fichier :
 
-1. Commencer par la réponse ou le résumé, en une ou deux phrases.
-2. Un seul titre `#` par fichier, puis `##` et `###` sans sauter de niveau.
-3. Des titres courts qui disent ce que contient la partie, sans deux-points à la fin.
-4. Une ligne vide avant et après chaque titre, liste, tableau, citation et bloc de code.
-5. Paragraphes de trois phrases au plus.
-6. Gras réservé à ce que l'œil doit trouver en premier, jamais une phrase entière. Pas d'emoji, sauf demande.
-7. Noms de fichiers, commandes, touches et variables entre accents graves.
-8. Liens avec un texte qui dit où ils mènent, pas « ici ».
+   ```bash
+   cat "SKILL/modele/debut.html" contenu.html "SKILL/modele/fin.html" > page.html
+   ```
 
-## Réponses dans le panneau de discussion
+   Sous Windows, avec `cmd` :
 
-Le panneau est étroit et la personne lit en diagonale. Une réponse longue, comme un bilan ou un rapport, suit ce plan :
+   ```bat
+   copy /b "SKILL\modele\debut.html"+contenu.html+"SKILL\modele\fin.html" page.html
+   ```
 
-1. Le résultat en une ou deux phrases, sans titre au-dessus.
-2. Une partie `##` par sujet : les exceptions au résultat, puis ce qui demande une action, puis ce qui est pour mémoire.
-3. Dans chaque partie, une seule forme principale : un tableau, une liste ou un paragraphe.
+3. Ouvrir la page : `xdg-open` sous Linux, `open` sur Mac, `start` sous Windows.
+4. Répondre dans le chat : le résultat en deux ou trois phrases, ce qui demande une action, puis le chemin complet de la page. Ne pas y recopier la page.
 
-Règles propres au panneau :
+Pour un fichier `.md`, la page prend le même nom et le même dossier, avec `.html`. Si ce fichier existe déjà et ne vient pas de ce skill, choisir un autre nom. Sinon, la page reste dans le dossier temporaire.
 
-- De vrais titres `##`, jamais une ligne en gras à la place. Pas de titre `#`, réservé aux fichiers.
-- Des titres dès qu'il y a au moins deux sujets différents. En dessous, garder des phrases.
-- Trois colonnes au plus par tableau, sans colonne de numéros.
-- Une à deux lignes par puce, avec le mot important au début.
-- Dire chaque information une seule fois, pas dans le tableau puis dans le texte.
+Pour l'afficher dans VS Code quand elle est dans le projet : clic droit sur le fichier, puis « Open in Integrated Browser ».
 
-### Ne montrer que ce qui diffère
+Si le dossier `modele` est absent, le dire en une ligne et répondre en Markdown.
 
-Avant d'écrire un tableau de suivi, chercher ce qui se répète :
+## Composer la page
 
-- Une colonne où toutes les valeurs sont pareilles disparaît et devient une phrase : « Les 12 services sont à jour. »
-- Des lignes identiques se regroupent en un nombre. Seules les exceptions restent, en liste ou en tableau.
-- Pas de colonne remplie de coches. Écrire l'état en mots, seulement là où il change.
-- Garder les noms des éléments regroupés s'ils sont utiles, en une phrase à la fin.
-- Donner le tableau complet si la personne le demande.
+La page est une affiche, pas un document décoré. Elle dit la conclusion en très grand, puis le reste par ordre d'importance.
 
-Exemple, pour un tableau de 12 lignes où 10 sont identiques :
+- **Titre :** la conclusion elle-même, pas le sujet. « Tout est migré / Rien n'est déployé », et non « Bilan de la migration ». Une ou deux lignes de 10 à 22 caractères, une par `<span>`, avec une espace entre les deux.
+- **Introduction :** une ou deux phrases qui suffisent si la personne ne lit rien d'autre.
+- **Sections :** deux à cinq, une idée chacune, avec un titre `h2` court. Un long fichier `.md` peut en avoir plus : garder tout son contenu.
+- **Forme :** la choisir d'après le contenu, et ne pas remplir la page avec toutes les formes.
+- **Couleurs :** le `header` est `rose`. Ensuite `nuit`, `lilas`, `foret` et `papier`, jamais deux fois la même à la suite. `papier` pour les textes longs, `foret` pour les étapes. Finir de préférence par autre chose que `nuit`, la couleur du pied de page.
+- **Texte :** court et concret, sans emoji.
 
-```markdown
-Les 12 services sont migrés. Deux ont une particularité.
+Ne montrer que ce qui diffère : douze éléments dont dix identiques deviennent un mur de mots avec deux mots mis en avant, pas un tableau de douze lignes.
 
-## Exceptions
+| Le contenu                                     | La forme              |
+| :--------------------------------------------- | :-------------------- |
+| Beaucoup d'éléments, quelques exceptions       | `mots` puis `notes`   |
+| Des quantités à comparer, un avant et un après | `barres`              |
+| Des étapes dans l'ordre                        | `etapes`              |
+| Deux à quatre nombres qui résument             | `chiffres`            |
+| Des options selon plusieurs critères           | `table` avec `choix`  |
+| Une phrase à ne pas manquer                    | `blockquote`          |
+| Une explication                                | `p`, `h3`, `ul`, `ol` |
 
-| Service  | Particularité                |
-| :------- | :--------------------------- |
-| paiement | Branche `essai-carte` gardée |
-| courrier | Fichier `local.yml` supprimé |
+### Les formes
 
-## À faire au prochain déploiement
+Le début de chaque page, avec `lang="en"` si le texte est en anglais :
 
-- **Base de données :** créer `db_stock`.
-- **Cache :** vider celui de `catalogue`.
+```html
+<header class="rose" lang="fr">
+<h1><span>Tout est migré</span> <span>Rien n'est déployé</span></h1>
+<p>Les 12 services sont prêts. Il reste quatre étapes avant la mise en ligne.</p>
+</header>
 ```
 
-## Tableaux
+Mur de mots, avec `<b>` pour les exceptions, et une note par exception :
 
-- Quatre colonnes au plus, avec des cellules de quelques mots. Les explications vont sous le tableau.
-- Première colonne : le nom de l'élément comparé. Unité dans l'en-tête quand elle est la même partout.
-- Texte aligné à gauche (`:---`), nombres alignés à droite (`---:`).
-- Aligner les barres verticales dans le fichier source, avec des espaces.
-- Écrire `\|` pour une barre verticale dans une cellule, même dans du code.
-- Mettre `—` quand une valeur n'existe pas et la raison donnée par le texte (« non mesuré ») ou « à préciser » quand elle manque. Ne jamais l'inventer.
-- Un tableau d'une seule ligne ou d'une seule colonne devient une liste.
-
-Quand il y a trop de colonnes :
-
-- Peu d'éléments, beaucoup de critères : inverser, avec les critères en lignes.
-- Beaucoup des deux : couper en deux tableaux par thème, avec la même première colonne.
-
-Exemple :
-
-```markdown
-| Offre   | Usage        | Prix par mois |
-| :------ | :----------- | ------------: |
-| Gratuit | Essai        |           0 € |
-| Pro     | Usage normal |           5 € |
+```html
+<section class="nuit">
+<h2>12 services, 2 à surveiller</h2>
+<div class="mots"><span>accueil</span> <span>panier</span> <b>paiement</b> <b>courrier</b></div>
+<div class="notes">
+<div><h3>paiement : branche gardée</h3><p><code>essai-carte</code> reste ouverte.</p></div>
+<div><h3>courrier : fichier supprimé</h3><p><code>local.yml</code> ne servait plus.</p></div>
+</div>
+</section>
 ```
 
-## Pièges de l'aperçu de VS Code
+Barres. `--max` est la plus grande valeur de la liste. `--avant` est facultatif : il dessine le contour, et la légende devient alors obligatoire. Des nombres sans unité ni espace, avec un point pour les décimales :
 
-- Un simple retour à la ligne est ignoré : les deux lignes se collent. Faire deux paragraphes ou une liste.
-- Une sous-liste s'indente sous le texte de son parent : deux espaces après `-`, trois après `1.`.
-- Un bloc de code placé dans une étape numérotée s'indente aussi, sinon il coupe la liste en deux.
-- Les encadrés `> [!NOTE]` de GitHub ne s'affichent pas partout. Préférer `> **Attention :** ...`.
-- Pour montrer du Markdown qui contient des blocs de code, entourer avec quatre accents graves.
+```html
+<section class="lilas">
+<h2>Les pages répondent plus vite</h2>
+<p>Contour : temps de réponse avant. Plein : après.</p>
+<ul class="barres" style="--max:1210">
+<li style="--avant:1210;--v:460"><b>recherche</b><div><i></i><span>1210 puis 460 ms</span></div></li>
+<li style="--avant:420;--v:180"><b>catalogue</b><div><i></i><span>420 puis 180 ms</span></div></li>
+</ul>
+</section>
+```
 
-## Remettre en forme un fichier existant
+Si une valeur a augmenté, faire deux lignes simples, une avant et une après, sans `--avant`.
+
+Étapes, dont les numéros s'ajoutent seuls :
+
+```html
+<section class="foret">
+<h2>Avant la mise en ligne</h2>
+<ol class="etapes">
+<li><h3>Créer la base</h3><p>Une fois par environnement.</p><pre><code>createdb db_stock</code></pre></li>
+<li><h3>Déployer</h3><p>Un service à la fois.</p></li>
+</ol>
+</section>
+```
+
+Chiffres :
+
+```html
+<ul class="chiffres"><li><b>2 400 €</b>de budget, dont 600 € de photos</li><li><b>16 jours</b>avant la mise en ligne</li></ul>
+```
+
+Tableau. `choix` met en avant une colonne (sur chaque cellule) ou une ligne (sur le `tr`), `n` aligne un nombre à droite, `mark` encadre un état en un ou deux mots, `mark class="fort"` le remplit :
+
+```html
+<table>
+<thead><tr><th>Critère</th><th>Solo</th><th class="choix">Atelier</th></tr></thead>
+<tbody>
+<tr><th>Prix par mois</th><td>12 €</td><td class="choix">48 €</td></tr>
+<tr><th>Personnes</th><td><mark>1 seule</mark></td><td class="choix"><mark class="fort">10</mark></td></tr>
+</tbody>
+</table>
+```
+
+### Avant de la montrer
+
+- Chaque chiffre, nom et commande vient de la source. Ce qui manque est écrit « à préciser », jamais inventé.
+- Dans le texte et le code, `&` devient `&amp;` et `<` devient `&lt;`.
+- Aucun mot de passe, clé ou jeton recopié dans la page.
+- Aucune balise `style` ou `script` ajoutée. Les couleurs et les tailles viennent du modèle.
+- Pour un fichier `.md`, aucune partie, aucun lien et aucune image n'a disparu.
+- Garder la signature du pied de page. L'enlever seulement si la personne le demande.
+
+## Markdown
+
+Pour les réponses du chat et les fichiers `.md` :
+
+1. Commencer par le résultat, en une ou deux phrases.
+2. Des titres courts dès qu'il y a deux sujets, sans sauter de niveau. Un seul `#` par fichier, aucun dans le chat.
+3. Une ligne vide avant et après chaque titre, liste, tableau, citation et bloc de code.
+4. Paragraphes de trois phrases au plus, puces de deux lignes au plus. Le gras seulement pour ce que l'œil doit trouver en premier.
+5. Noms de fichiers, commandes et variables entre accents graves. Un langage sur chaque bloc de code (`text` si aucun ne convient).
+6. Tableaux : trois colonnes au plus dans le chat, quatre dans un fichier, des cellules de quelques mots, les nombres à droite (`---:`), les barres alignées dans la source, `\|` pour une barre dans une cellule.
+7. Une colonne où tout est pareil devient une phrase. Des lignes identiques deviennent un nombre.
+8. Pas de simple retour à la ligne : l'aperçu de VS Code colle les deux lignes.
+9. Dans une liste numérotée, indenter les blocs de code sous leur étape.
+
+### Ranger un fichier existant
 
 1. Lire tout le fichier.
-2. Changer la mise en forme sans changer le sens, les chiffres, les liens, le code ni l'en-tête `---`.
+2. Changer la forme sans changer le sens, les chiffres, les liens, le code ni l'en-tête `---`.
 3. Garder la langue, le ton et les mots d'origine. Signaler une erreur de fond au lieu de la corriger en silence.
-4. Garder les titres auxquels des liens internes (`#titre`) renvoient, ou mettre ces liens à jour.
-5. Relire le résultat avec la liste ci-dessous.
+4. Garder les titres visés par des liens internes (`#titre`), ou mettre ces liens à jour.
+5. Vérifier que chaque ligne de tableau a le bon nombre de cellules, que chaque bloc de code est fermé et qu'aucune information n'a disparu.
 6. Dire en une ligne ce qui a changé.
-
-À vérifier avant de rendre :
-
-- Chaque ligne d'un tableau a le même nombre de cellules que l'en-tête.
-- Chaque bloc de code est fermé et a un langage (`text` si aucun ne convient).
-- Aucun niveau de titre n'est sauté.
-- Aucune information de l'original n'a disparu. Un regroupement (« les 12 services ») compte comme une information gardée.
-
-## Afficher l'aperçu dans VS Code
-
-Si la personne voit du Markdown brut, lui indiquer :
-
-- `Ctrl+Shift+V` ouvre l'aperçu (`Cmd+Shift+V` sur Mac).
-- `Ctrl+K` puis `V` l'ouvre à côté du fichier (`Cmd+K` puis `V` sur Mac).
-
-Pour ouvrir les fichiers `.md` directement en aperçu, ajouter ceci dans `settings.json`, seulement si elle le demande :
-
-```json
-"workbench.editorAssociations": {
-  "*.md": "vscode.markdown.preview.editor"
-}
-```

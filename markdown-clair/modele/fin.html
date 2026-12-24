@@ -1,0 +1,37 @@
+<footer>Mis en page avec <a href="https://github.com/hadhemi-gharbi/markdown-clair">markdown-clair</a>, créé par Hadhami Gharbi</footer>
+<script>
+const $$ = (s) => document.querySelectorAll(s);
+const tete = document.querySelector('header'), titre = document.querySelector('h1');
+document.documentElement.lang = (tete && tete.lang) || 'fr';
+if (titre) document.title = titre.innerText.replace(/\s+/g, ' ').trim();
+
+// Chaque ligne du titre remplit la largeur, sans dépasser un tiers de la fenêtre en hauteur.
+const ajuster = () => {
+  if (!titre) return;
+  titre.classList.remove('pret');
+  titre.querySelectorAll('span').forEach((e) => {
+    e.classList.remove('long');
+    e.style.fontSize = '100px';
+    const taille = 99.5 * titre.clientWidth / e.getBoundingClientRect().width;
+    // Une ligne trop longue pour rester lisible passe sur plusieurs lignes.
+    if (taille < 18) { e.classList.add('long'); e.style.fontSize = '34px'; return; }
+    e.style.fontSize = Math.min(taille, Math.max(innerHeight * 0.34, 90)) + 'px';
+  });
+};
+document.fonts.ready.then(() => { ajuster(); if (titre) titre.classList.add('pret'); });
+let largeur = innerWidth;
+addEventListener('resize', () => { if (innerWidth !== largeur) { largeur = innerWidth; ajuster(); } });
+
+$$('table').forEach((t) => { const c = document.createElement('div'); c.className = 'cadre'; c.tabIndex = 0; t.replaceWith(c); c.append(t); });
+$$('pre').forEach((p) => {
+  const texte = p.innerText, b = document.createElement('button');
+  b.textContent = document.documentElement.lang === 'en' ? 'Copy' : 'Copier';
+  b.onclick = async () => {
+    try { await navigator.clipboard.writeText(texte); b.textContent = document.documentElement.lang === 'en' ? 'Copied' : 'Copié'; }
+    catch { getSelection().selectAllChildren(p.querySelector('code') || p); }
+  };
+  p.append(b);
+});
+</script>
+</body>
+</html>

@@ -1,14 +1,15 @@
 {
   "name": "markdown-clair",
-  "description": "Le skill markdown-clair, à installer par commande",
-  "owner": { "name": "hadhemi-gharbi" },
+  "description": "Le skill markdown-clair, créé par Hadhami Gharbi",
+  "owner": { "name": "Hadhami Gharbi", "url": "https://hadhamigharbi.dev" },
   "plugins": [
     {
       "name": "markdown-clair",
       "source": "./markdown-clair",
-      "description": "Organise les réponses longues et les fichiers .md : résumé, titres, tableaux courts, listes, code",
+      "description": "Transforme les réponses longues et les fichiers .md en pages mises en scène comme une affiche",
+      "author": { "name": "Hadhami Gharbi", "url": "https://hadhamigharbi.dev" },
       "repository": "https://github.com/hadhemi-gharbi/markdown-clair",
-      "keywords": ["markdown", "vscode", "tableaux", "mise-en-forme"]
+      "keywords": ["markdown", "vscode", "design", "mise-en-page"]
     }
   ]
 }

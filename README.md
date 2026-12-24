@@ -1,18 +1,22 @@
 # markdown-clair
 
-Un skill qui organise les réponses du chat dans VS Code comme un bon fichier `.md`, et qui remet en forme les fichiers `.md` : résumé d'abord, titres nets, tableaux courts, listes et blocs de code propres.
+Un skill qui transforme une réponse longue ou un fichier `.md` en page mise en scène comme une affiche : la conclusion en géant, puis des formes choisies selon le contenu.
 
-## Une réponse du chat
+Créé par [Hadhami Gharbi](https://hadhamigharbi.dev).
 
-![La même réponse avant et après](exemples/reponse.png)
+![Un bilan de migration, avec un titre géant, un mur de mots, des barres et quatre étapes](exemples/bilan.png)
 
-Le texte de l'image : [avant](exemples/reponse-avant.md) et [après](exemples/reponse-apres.md). Le skill change l'organisation du texte, pas la police, les couleurs ni les bordures du panneau.
+## D'autres contenus, d'autres formes
 
-## Un fichier Markdown
+| Le contenu       | La page                                                                                                |
+| :--------------- | :----------------------------------------------------------------------------------------------------- |
+| Une comparaison  | [Image](exemples/comparaison.png), [page](exemples/comparaison.html)                                   |
+| Un guide         | [Image](exemples/guide.png), [page](exemples/guide.html)                                               |
+| Un fichier `.md` | [Fichier de départ](exemples/reunion.md), [image](exemples/reunion.png), [page](exemples/reunion.html) |
 
-![Le même fichier avant et après](exemples/apercu.png)
+Tous les exemples sont inventés. GitHub montre le code des pages : les télécharger pour les ouvrir dans un navigateur.
 
-Les deux fichiers de l'image : [avant](exemples/avant.md) et [après](exemples/apres.md).
+Chaque page est un seul fichier, polices comprises, qui s'ouvre sans connexion. Elle suit le mode clair ou sombre de l'ordinateur et s'adapte au téléphone.
 
 ## Installer
 
@@ -43,24 +47,38 @@ La commande du skill devient alors `/markdown-clair:markdown-clair`. Écrire la 
 
 Choisir une seule des deux méthodes, pour ne pas avoir le skill en double.
 
+### Mettre à jour
+
+Taper `/plugin`, aller dans l'onglet « Marketplaces », choisir `markdown-clair`, puis « Update marketplace ». Lancer ensuite `/reload-plugins`.
+
+Avec le zip, télécharger le nouveau et l'importer à la place de l'ancien.
+
 ## Utiliser
 
-| Demande                                 | Résultat                                            |
-| :-------------------------------------- | :-------------------------------------------------- |
-| `/markdown-clair`                       | Les réponses suivantes sont mises en forme          |
-| `/markdown-clair` avec un fichier `.md` | Le fichier est remis en forme, sans changer le sens |
-| « rends ça joli »                       | Pareil, sans taper la commande                      |
+| Demande                                          | Résultat                                             |
+| :----------------------------------------------- | :--------------------------------------------------- |
+| La commande, seule                               | Les réponses longues suivantes deviennent des pages  |
+| La commande, puis « remets en forme README.md »  | Le fichier est rangé, et sa page est créée à côté    |
+| La commande, puis « fais une page de README.md » | La page seule, le fichier ne change pas              |
+| La commande, puis « compare ces trois offres »   | Une page avec la comparaison, un résumé dans le chat |
 
-Pour voir le résultat dans VS Code, ouvrir le fichier `.md` puis faire `Ctrl+Shift+V` (`Cmd+Shift+V` sur Mac).
+La page s'ouvre dans le navigateur. Pour la voir dans VS Code quand elle est dans le projet : clic droit sur le fichier `.html`, puis « Open in Integrated Browser ».
+
+Le panneau de discussion garde son apparence habituelle : le design est dans la page.
 
 ## Modifier le skill
 
-Toutes les règles sont dans [markdown-clair/SKILL.md](markdown-clair/SKILL.md). Après une modification, refaire le zip :
+- Les règles sont dans [markdown-clair/SKILL.md](markdown-clair/SKILL.md).
+- Les couleurs, les tailles et le script sont dans [markdown-clair/modele](markdown-clair/modele). Dans `debut.html`, les deux longues lignes à la fin du style sont les polices.
+
+Après une modification, augmenter `version` dans `markdown-clair/.claude-plugin/plugin.json`, sinon les personnes qui ont déjà le plugin ne reçoivent rien. Puis refaire le zip :
 
 ```bash
 rm markdown-clair.zip
 zip -r markdown-clair.zip markdown-clair
 ```
+
+Les polices Anybody et Hanken Grotesk sont sous [licence OFL](markdown-clair/modele/POLICES.txt).
 
 ## Le site de démonstration
 
