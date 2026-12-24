@@ -42,7 +42,6 @@ const PAGE_EN = {
   "lSides": "Version shown",
   "lBefore": "Answer without the skill",
   "lAfter": "Answer with the skill",
-  "steps": "Three steps to install it, explained below.",
   "tryH": "Try it on your next answer"
 };
 const UI = {
