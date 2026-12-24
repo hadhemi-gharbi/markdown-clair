@@ -37,7 +37,6 @@ html:not([lang=en]) .only-en { display: none; }
 .intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 40px; padding: 0 var(--gut) 8px; }
 .intro > :first-child { flex: 1 1 480px; }
 .intro p { max-width: 84ch; margin-top: 8px; }
-.go { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
 .again { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .again:active { transform: scale(.97); }
 .cta { text-decoration: none; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border-radius: 8px; background: var(--ink); color: #fff; font-weight: 600; transition: background .15s, transform .15s var(--out); }
@@ -180,7 +179,7 @@ footer { background: #fff; padding: 22px var(--gut); display: flex; flex-wrap: w
 @media (max-width: 760px) {
   /* Sur téléphone : un écran vertical, une version à la fois, moins de décor. */
   .stage { --h: clamp(490px, calc(100svh - 312px), 620px); height: calc(var(--h) * 1.34 + 44px); padding: 0 10px; }
-  .intro > :first-child { flex-basis: 100%; } .go { flex-flow: row wrap; align-items: center; gap: 4px 12px; }
+  .intro > :first-child { flex-basis: 100%; }
   .work { background: var(--code); }
   .monitor { padding: 16px 8px 12px; border-radius: 14px 14px 5px 5px; }
   .dock { inset: auto 0 0; width: auto; height: 52px; flex-direction: row; justify-content: center; padding: 6px; gap: 12px; } .dock i { width: 40px; height: 40px; } .dock .last { margin: 0; }

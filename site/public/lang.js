@@ -11,7 +11,6 @@ const PAGE_EN = {
   "instUp": "Already have it? To get the pages, type <code>/plugin</code>, choose <code>markdown-clair</code> in the Marketplaces tab, then Update marketplace. Finish with <code>/reload-plugins</code>.",
   "navForms": "What it changes",
   "navInstall": "Install",
-  "goInstall": "Install the skill",
   "h1": "Your long answers become real pages",
   "intro": "Long Claude Code answers often arrive as dense blocks. This skill turns them into a clean, carefully designed web page: the conclusion first, then a layout chosen to fit the content.",
   "download": "Download the skill",
