@@ -1,8 +1,8 @@
 {
   const $ = (s) => document.querySelector(s), $$ = (s) => document.querySelectorAll(s);
-  const stage = $('.stage'), sheet = $('.sheet'), cut = $('.cut'), log = $('.log'), typed = $('.typed');
+  const stage = $('.stage'), sheet = $('.sheet'), cut = $('.cut'), log = $('.log'), win = $('.win'), typed = $('.typed');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  let current = 0, view = 'preview', run = 0, lang = 'fr', ui = UI.fr, demos = DEMOS.fr;
+  let current = 0, view = 'preview', run = 0, done = false, lang = 'fr', ui = UI.fr, demos = DEMOS.fr;
 
   const press = (sel, key, value) => $$(sel).forEach((b) => b.setAttribute('aria-pressed', b.dataset[key] === String(value)));
 
@@ -20,15 +20,17 @@
     stage.style.setProperty('--cut', p + '%');
     cut.setAttribute('aria-valuenow', Math.round(p));
     press('[data-side]', 'side', p >= 50 ? 'apres' : 'avant');
-    $('[data-count]').textContent = (p >= 50 ? demos[current].newLines : demos[current].lines) + ' ' + ui.lines;
+    $('[data-count]').textContent = demos[current].talk ? '' : (p >= 50 ? demos[current].newLines : demos[current].lines) + ' ' + ui.lines;
     if (!mode || calm.matches || Math.abs(from - p) < .1) rest(p);
   }
   stage.addEventListener('transitionend', (e) => { if (e.propertyName === '--cut') rest(+cut.getAttribute('aria-valuenow')); });
 
   function draw() {
     const d = demos[current];
+    win.classList.toggle('talk', !!d.talk);
     for (const side of ['avant', 'apres']) {
       const el = $('.layer.' + side);
+      if (d.talk) { drawTalk(el, d, side); continue; }
       el.className = `layer ${side} ${view === 'preview' ? 'md' : 'src'}`;
       el.innerHTML = d[side][view]; // contenu généré par build.mjs, jamais par un visiteur
     }
@@ -40,20 +42,33 @@
     sheet.scrollTop = 0;
   }
 
-  function add(cls, text, small) {
+  // La réponse elle-même est comparée : même question, deux mises en forme.
+  function drawTalk(el, d, side) {
+    el.className = `layer ${side} turn`;
+    el.replaceChildren();
+    add('me', d.prompt, '', el);
+    if (side === 'apres') add('step', ui.skill, '', el);
+    add('step', ui.checked, '', el);
+    const reply = add('step say panel', '', '', el);
+    reply.innerHTML = d[side].preview; // contenu généré par build.mjs, jamais par un visiteur
+  }
+
+  function add(cls, text, small, to = log) {
     const el = document.createElement('div');
     el.className = cls;
     el.textContent = text;
     if (small) { const s = document.createElement('small'); s.textContent = small; el.append(s); }
-    log.append(el);
+    to.append(el);
     log.scrollTop = log.scrollHeight;
     return el;
   }
 
   function finish() { // état final, sans animation
     const d = demos[current];
-    run++;
+    run++; done = true;
     log.replaceChildren(); typed.textContent = ''; typed.classList.remove('on');
+    stage.dataset.phase = 'done';
+    if (d.talk) return;
     add('me', d.prompt);
     add('step', ui.skill);
     add('step', `${ui.read} ${d.file}`, `${d.lines} ${ui.lines}`);
@@ -63,6 +78,8 @@
 
   async function play() {
     const d = demos[current], id = ++run;
+    done = false;
+    stage.dataset.phase = d.talk ? 'ask' : 'done';
     const wait = (ms) => new Promise((ok, stop) => setTimeout(() => (id === run ? ok() : stop(id)), ms));
     log.replaceChildren(); typed.textContent = '';
     sheet.scrollTop = 0;
@@ -74,6 +91,15 @@
       for (const c of d.prompt) { typed.textContent += c; await wait(26); }
       await wait(320);
       typed.textContent = ''; typed.classList.remove('on');
+      if (d.talk) {
+        stage.dataset.phase = 'wait';
+        await wait(900);
+        stage.dataset.phase = 'done';
+        await wait(1700);
+        setCut(100, 'run');
+        done = true;
+        return;
+      }
       add('me', d.prompt);
       let w = add('step wait', ui.think);
       await wait(650); w.remove();
@@ -86,13 +112,14 @@
       setCut(100, 'run');
       await wait(1150);
       add('step say', d.reply);
+      done = true;
     } catch (e) { if (typeof e !== 'number') throw e; }
   }
 
   // Une action du visiteur termine la scène en cours au lieu de la combattre.
-  const settle = () => { if (!log.querySelector('.say')) finish(); };
+  const settle = () => { if (!done) finish(); };
 
-  $$('[data-demo]').forEach((b) => b.addEventListener('click', () => { current = +b.dataset.demo; draw(); play(); }));
+  $$('[data-demo]').forEach((b) => b.addEventListener('click', () => { current = +b.dataset.demo; if (demos[current].talk) view = 'preview'; draw(); play(); }));
   $$('.tabs [data-view]').forEach((b) => b.addEventListener('click', () => { view = b.dataset.view; draw(); }));
   $$('[data-side]').forEach((b) => b.addEventListener('click', () => { settle(); sheet.scrollTop = 0; setCut(b.dataset.side === 'apres' ? 100 : 0, 'snap'); }));
   $('.send').addEventListener('click', play);
@@ -165,7 +192,7 @@
   }
   $$('[data-lang]').forEach((b) => b.addEventListener('click', () => {
     if (b.dataset.lang === lang) return;
-    const part = log.querySelector('.say') ? +cut.getAttribute('aria-valuenow') : 100;
+    const part = done ? +cut.getAttribute('aria-valuenow') : 100;
     setLang(b.dataset.lang);
     finish();
     setCut(part);

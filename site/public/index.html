@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23cdbfff'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h9' stroke='%231c1130' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=61be1c7189">
+<link rel="stylesheet" href="style.css?v=36f41c5d6a">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -50,9 +50,10 @@
 
   <div class="bar">
     <div class="picks" role="group" aria-label="Choisir un exemple" data-label="lPick">
-      <button data-t="pick0" data-demo="0">Un README</button>
-      <button data-t="pick1" data-demo="1">Un compte rendu</button>
-      <button data-t="pick2" data-demo="2">Un tableau trop large</button>
+      <button data-demo="0" data-t="pickTalk">Une réponse</button>
+      <button data-t="pick0" data-demo="1">Un README</button>
+      <button data-t="pick1" data-demo="2">Un compte rendu</button>
+      <button data-t="pick2" data-demo="3">Un tableau trop large</button>
     </div>
     <div class="switch" role="group" aria-label="Comparer le résultat" data-label="lCompare">
       <button data-t="without" data-side="avant">Sans le skill</button>
@@ -69,12 +70,13 @@
       <div class="explorer">
         <p data-t="explorer">Explorateur</p>
         <p class="root" data-t="project">mon-projet</p>
-        <button data-demo="0"><svg><use href="#i-file"/></svg><span data-name="0">README.md</span></button>
-        <button data-demo="1"><svg><use href="#i-file"/></svg><span data-name="1">reunion.md</span></button>
-        <button data-demo="2"><svg><use href="#i-file"/></svg><span data-name="2">offres.md</span></button>
+        <button data-demo="1"><svg><use href="#i-file"/></svg><span data-name="1">README.md</span></button>
+        <button data-demo="2"><svg><use href="#i-file"/></svg><span data-name="2">reunion.md</span></button>
+        <button data-demo="3"><svg><use href="#i-file"/></svg><span data-name="3">offres.md</span></button>
       </div>
       <div class="editor">
         <div class="tabs" role="group" aria-label="Affichage du fichier" data-label="lView">
+          <span class="talk-tab"><svg><use href="#i-chat"/></svg>Claude Code</span>
           <button data-view="preview"><svg><use href="#i-eye"/></svg><span><span data-t="preview">Aperçu</span> <span data-file>README.md</span></span></button>
           <button data-view="source"><svg><use href="#i-file"/></svg><span data-file>README.md</span></button>
         </div>
@@ -147,8 +149,8 @@
 
 <footer><p data-t="foot">Démonstration indépendante, sans lien avec Microsoft ni Anthropic. La fenêtre est une reproduction.</p><a data-t="again" href="#demo">Revoir la démo</a></footer>
 
-<script src="lang.js?v=b574c610d6"></script>
-<script src="data.js?v=6d1e556b17"></script>
-<script src="app.js?v=bc1b53ae04"></script>
+<script src="lang.js?v=f0c07ff796"></script>
+<script src="data.js?v=c62f2dc598"></script>
+<script src="app.js?v=ea561f5535"></script>
 </body>
 </html>

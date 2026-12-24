@@ -33,6 +33,7 @@ function source(s) {
 const lines = (s) => s.trimEnd().split('\n').length;
 const texts = {
   fr: [
+    { id: 'reponse', talk: true, prompt: 'Où en est la migration ?' },
     { id: 'README', prompt: '/markdown-clair remets README.md au propre',
       reply: 'Les prérequis et les temps de réponse sont devenus des tableaux, et les étapes forment une seule liste. Tous les chiffres sont conservés.' },
     { id: 'reunion', prompt: '/markdown-clair rends reunion.md lisible',
@@ -41,6 +42,7 @@ const texts = {
       reply: 'J’ai inversé le tableau de offres.md : les critères sont en lignes, il passe de 8 colonnes à 4. Aucune valeur n’a changé.' },
   ],
   en: [
+    { id: 'answer', talk: true, prompt: 'Where are we with the migration?' },
     { id: 'README', prompt: '/markdown-clair clean up README.md',
       reply: 'The requirements and response times are now tables, and the steps form a single list. Every number is unchanged.' },
     { id: 'meeting', prompt: '/markdown-clair make meeting.md readable',
