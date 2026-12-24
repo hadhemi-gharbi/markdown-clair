@@ -8,8 +8,8 @@ Les deux fichiers de l'image : [avant](exemples/avant.md) et [après](exemples/a
 
 ## Télécharger
 
-1. Ouvrir la page [Releases](https://github.com/hadhemi-gharbi/markdown-clair/releases/latest).
-2. Télécharger `markdown-clair.zip`, sans le décompresser.
+1. Ouvrir [markdown-clair.zip](markdown-clair.zip) et cliquer sur le bouton de téléchargement.
+2. Garder le fichier tel quel, sans le décompresser.
 3. L'importer depuis la page des plugins de son compte, avec « Upload plugin ».
 
 ## Utiliser
@@ -24,4 +24,9 @@ Pour voir le résultat dans VS Code, ouvrir le fichier `.md` puis faire `Ctrl+Sh
 
 ## Modifier le skill
 
-Toutes les règles sont dans [markdown-clair/SKILL.md](markdown-clair/SKILL.md).
+Toutes les règles sont dans [markdown-clair/SKILL.md](markdown-clair/SKILL.md). Après une modification, refaire le zip :
+
+```bash
+rm markdown-clair.zip
+zip -r markdown-clair.zip markdown-clair
+```
