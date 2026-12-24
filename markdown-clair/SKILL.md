@@ -1,13 +1,13 @@
 ---
 name: markdown-clair
-description: "Transforme une réponse longue (bilan, comparaison, guide) ou un fichier .md en page web mise en scène comme une affiche, et range le Markdown. Avec /markdown-clair, « rends ça joli » ou « fais-en une page »."
+description: "Transforme une réponse longue (bilan, comparaison, guide) ou un fichier .md en page web simple et soignée, et range le Markdown. Avec /markdown-clair, « rends ça joli » ou « fais-en une page »."
 metadata:
   author: Hadhami Gharbi
 ---
 
 # Markdown clair
 
-Le résultat principal est une page HTML très dessinée, ouverte dans le navigateur : titre géant, bandes de couleur, formes choisies selon le contenu. Le chat, lui, reste court.
+Le résultat principal est une page HTML sobre et soignée, ouverte dans le navigateur : une conclusion nette, des blocs clairs, une forme choisie selon le contenu. Le chat, lui, reste court.
 
 ## Quand faire une page
 
@@ -48,16 +48,16 @@ Si le dossier `modele` est absent, le dire en une ligne et répondre en Markdown
 
 ## Composer la page
 
-La page est une affiche, pas un document décoré. Elle dit la conclusion en très grand, puis le reste par ordre d'importance.
+La page se lit comme une bonne fiche de produit : la conclusion d'abord, puis le reste par ordre d'importance.
 
 - **Titre :** la conclusion elle-même, pas le sujet. « Tout est migré / Rien n'est déployé », et non « Bilan de la migration ». Une ou deux lignes de 10 à 22 caractères, une par `<span>`, avec une espace entre les deux.
 - **Introduction :** une ou deux phrases qui suffisent si la personne ne lit rien d'autre.
 - **Sections :** deux à cinq, une idée chacune, avec un titre `h2` court. Un long fichier `.md` peut en avoir plus : garder tout son contenu.
 - **Forme :** la choisir d'après le contenu, et ne pas remplir la page avec toutes les formes.
-- **Couleurs :** le `header` est `rose`. Ensuite `nuit`, `lilas`, `foret` et `papier`, jamais deux fois la même à la suite. `papier` pour les textes longs, `foret` pour les étapes. Finir de préférence par autre chose que `nuit`, la couleur du pied de page.
+- **Sobriété :** le modèle décide des couleurs et des espaces. L'accent est réservé à ce qui compte : ne pas mettre en avant plus du tiers des éléments.
 - **Texte :** court et concret, sans emoji.
 
-Ne montrer que ce qui diffère : douze éléments dont dix identiques deviennent un mur de mots avec deux mots mis en avant, pas un tableau de douze lignes.
+Ne montrer que ce qui diffère : douze éléments dont dix identiques deviennent une rangée de mots avec deux mots mis en avant, pas un tableau de douze lignes.
 
 | Le contenu                                     | La forme              |
 | :--------------------------------------------- | :-------------------- |
@@ -74,16 +74,16 @@ Ne montrer que ce qui diffère : douze éléments dont dix identiques deviennent
 Le début de chaque page, avec `lang="en"` si le texte est en anglais :
 
 ```html
-<header class="rose" lang="fr">
+<header lang="fr">
 <h1><span>Tout est migré</span> <span>Rien n'est déployé</span></h1>
 <p>Les 12 services sont prêts. Il reste quatre étapes avant la mise en ligne.</p>
 </header>
 ```
 
-Mur de mots, avec `<b>` pour les exceptions, et une note par exception :
+Rangée de mots, avec `<b>` pour les exceptions, et une note par exception :
 
 ```html
-<section class="nuit">
+<section>
 <h2>12 services, 2 à surveiller</h2>
 <div class="mots"><span>accueil</span> <span>panier</span> <b>paiement</b> <b>courrier</b></div>
 <div class="notes">
@@ -93,12 +93,12 @@ Mur de mots, avec `<b>` pour les exceptions, et une note par exception :
 </section>
 ```
 
-Barres. `--max` est la plus grande valeur de la liste. `--avant` est facultatif : il dessine le contour, et la légende devient alors obligatoire. Des nombres sans unité ni espace, avec un point pour les décimales :
+Barres. `--max` est la plus grande valeur de la liste. `--avant` est facultatif : il donne la longueur de la barre entière, `--v` celle de la partie vive, et la légende devient alors obligatoire. Des nombres sans unité ni espace, avec un point pour les décimales :
 
 ```html
-<section class="lilas">
+<section>
 <h2>Les pages répondent plus vite</h2>
-<p>Contour : temps de réponse avant. Plein : après.</p>
+<p>Barre entière : temps de réponse avant. Partie vive : après.</p>
 <ul class="barres" style="--max:1210">
 <li style="--avant:1210;--v:460"><b>recherche</b><div><i></i><span>1210 puis 460 ms</span></div></li>
 <li style="--avant:420;--v:180"><b>catalogue</b><div><i></i><span>420 puis 180 ms</span></div></li>
@@ -111,7 +111,7 @@ Si une valeur a augmenté, faire deux lignes simples, une avant et une après, s
 Étapes, dont les numéros s'ajoutent seuls :
 
 ```html
-<section class="foret">
+<section>
 <h2>Avant la mise en ligne</h2>
 <ol class="etapes">
 <li><h3>Créer la base</h3><p>Une fois par environnement.</p><pre><code>createdb db_stock</code></pre></li>
@@ -126,7 +126,7 @@ Chiffres :
 <ul class="chiffres"><li><b>2 400 €</b>de budget, dont 600 € de photos</li><li><b>16 jours</b>avant la mise en ligne</li></ul>
 ```
 
-Tableau. `choix` met en avant une colonne (sur chaque cellule) ou une ligne (sur le `tr`), `n` aligne un nombre à droite, `mark` encadre un état en un ou deux mots, `mark class="fort"` le remplit :
+Tableau. `choix` met en avant une colonne (sur chaque cellule) ou une ligne (sur le `tr`), `n` aligne un nombre à droite, `mark` met un rond vide devant un état en un ou deux mots, `mark class="fort"` un rond plein :
 
 ```html
 <table>

@@ -1,10 +1,10 @@
 # markdown-clair
 
-Un skill qui transforme une réponse longue ou un fichier `.md` en page mise en scène comme une affiche : la conclusion en géant, puis des formes choisies selon le contenu.
+Un skill qui transforme une réponse longue ou un fichier `.md` en page web simple et soignée : la conclusion d'abord, puis une forme choisie selon le contenu.
 
 Créé par [Hadhami Gharbi](https://hadhamigharbi.dev).
 
-![Un bilan de migration, avec un titre géant, un mur de mots, des barres et quatre étapes](exemples/bilan.png)
+![Un bilan de migration, avec les services à surveiller, des barres et quatre étapes](exemples/bilan.png)
 
 ## D'autres contenus, d'autres formes
 
@@ -78,7 +78,7 @@ rm markdown-clair.zip
 zip -r markdown-clair.zip markdown-clair
 ```
 
-Les polices Anybody et Hanken Grotesk sont sous [licence OFL](markdown-clair/modele/POLICES.txt).
+Les polices Onest et JetBrains Mono sont sous [licence OFL](markdown-clair/modele/POLICES.txt).
 
 ## Le site de démonstration
 

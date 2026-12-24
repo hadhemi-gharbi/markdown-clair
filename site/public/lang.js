@@ -13,7 +13,7 @@ const PAGE_EN = {
   "navForms": "What it changes",
   "navInstall": "Install",
   "h1": "Your long answers become real pages",
-  "intro": "Long Claude Code answers often arrive as dense blocks. This skill turns them into a web page designed like a poster: the conclusion in giant type, then shapes chosen to fit the content.",
+  "intro": "Long Claude Code answers often arrive as dense blocks. This skill turns them into a clean, carefully designed web page: the conclusion first, then a layout chosen to fit the content.",
   "download": "Download the skill",
   "without": "Without the skill",
   "with": "With the skill",
@@ -57,7 +57,7 @@ const PAGE_EN = {
 const UI = {
   "fr": {
     "title": "Démo markdown-clair",
-    "description": "Un skill pour Claude Code qui transforme une longue réponse ou un fichier .md en page web dessinée comme une affiche. Démonstration sans et avec le skill.",
+    "description": "Un skill pour Claude Code qui transforme une longue réponse ou un fichier .md en page web simple et soignée. Démonstration sans et avec le skill.",
     "ready": "markdown-clair.zip est en cours de téléchargement. <a href=\"#zip\">Voir où le ranger</a>",
     "asks": {
       "bilan": ["Fais le bilan de la migration", "fais le bilan de la migration", "file:///tmp/bilan/page.html"],
@@ -72,7 +72,7 @@ const UI = {
   },
   "en": {
     "title": "markdown-clair demo",
-    "description": "A skill for Claude Code that turns a long answer or an .md file into a web page designed like a poster. Demo without and with the skill.",
+    "description": "A skill for Claude Code that turns a long answer or an .md file into a clean, carefully designed web page. Demo without and with the skill.",
     "ready": "markdown-clair.zip is downloading. <a href=\"#zip\">See where to put it</a>",
     "asks": {
       "bilan": ["Report on the migration", "report on the migration", "file:///tmp/report/page.html"],

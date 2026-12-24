@@ -6,7 +6,7 @@
     {
       "name": "markdown-clair",
       "source": "./markdown-clair",
-      "description": "Transforme les réponses longues et les fichiers .md en pages mises en scène comme une affiche",
+      "description": "Transforme les réponses longues et les fichiers .md en pages web simples et soignées",
       "author": { "name": "Hadhami Gharbi", "url": "https://hadhamigharbi.dev" },
       "repository": "https://github.com/hadhemi-gharbi/markdown-clair",
       "keywords": ["markdown", "vscode", "design", "mise-en-page"]
