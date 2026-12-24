@@ -55,7 +55,7 @@ html:not([lang=en]) .only-en { display: none; }
 .switch [aria-pressed=true] { background: var(--ink); color: #fff; }
 
 /* Le bureau : la hauteur de l'écran suit celle du navigateur pour que la scène tienne d'un regard. */
-.stage { --h: clamp(520px, calc(100svh - 262px), 720px); position: relative; height: calc(var(--h) + 306px); padding: 0 var(--gut); overflow: clip; }
+.stage { --h: clamp(520px, calc(100svh - 262px), 720px); position: relative; height: calc(var(--h) * 1.46 + 56px); padding: 0 var(--gut); overflow: clip; }
 .room { position: relative; height: 100%; transform-origin: 50% 0; }
 .room > * { position: absolute; }
 .desk { top: calc(var(--h) - 84px); left: -100vw; right: -100vw; height: 1100px; background: var(--soft); border-top: 2px solid #b9a7f2; }
@@ -177,7 +177,7 @@ footer { background: #fff; padding: 22px var(--gut); display: flex; flex-wrap: w
 }
 @media (max-width: 760px) {
   /* Sur téléphone : un écran vertical, une version à la fois, moins de décor. */
-  .stage { --h: clamp(490px, calc(100svh - 338px), 620px); height: calc(var(--h) + 206px); padding: 0 10px; }
+  .stage { --h: clamp(490px, calc(100svh - 338px), 620px); height: calc(var(--h) * 1.34 + 44px); padding: 0 10px; }
   .intro > :first-child { flex-basis: 100%; }
   .acts { flex-wrap: nowrap; gap: 14px; font-size: 15px; line-height: 1.2; } .acts .cta { flex: none; padding: 0 14px; } .again { text-align: left; }
   .work { background: var(--code); }
