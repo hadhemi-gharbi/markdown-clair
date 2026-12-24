@@ -14,7 +14,7 @@ const preview = (s) => md.render(s)
 const inline = (s) => esc(s)
   .replace(/`[^`]+`/g, '<i class="t-code">$&</i>')
   .replace(/\*\*[^*]+\*\*/g, '<b>$&</b>')
-  .replace(/https?:\/\/[^\s)]+/g, '<u>$&</u>');
+  .replace(/https?:\/\/[^\s)]*[^\s),.]/g, '<u>$&</u>');
 
 function source(s) {
   let fence = false;
@@ -30,32 +30,21 @@ function source(s) {
   }).join('');
 }
 
-const lines = (s) => s.trimEnd().split('\n').length;
-const texts = {
-  fr: [
-    { id: 'reponse', talk: true, prompt: 'Où en est la migration ?' },
-    { id: 'README', prompt: '/markdown-clair remets README.md au propre',
-      reply: 'Les prérequis et les temps de réponse sont devenus des tableaux, et les étapes forment une seule liste. Tous les chiffres sont conservés.' },
-    { id: 'reunion', prompt: '/markdown-clair rends reunion.md lisible',
-      reply: 'Le résumé passe en premier et les tâches sont dans un tableau. Personne n’est indiqué pour le mail de bienvenue : j’ai écrit « à préciser ».' },
-    { id: 'offres', prompt: '/markdown-clair ce tableau est trop large',
-      reply: 'J’ai inversé le tableau de offres.md : les critères sont en lignes, il passe de 8 colonnes à 4. Aucune valeur n’a changé.' },
-  ],
-  en: [
-    { id: 'answer', talk: true, prompt: 'Where are we with the migration?' },
-    { id: 'README', prompt: '/markdown-clair clean up README.md',
-      reply: 'The requirements and response times are now tables, and the steps form a single list. Every number is unchanged.' },
-    { id: 'meeting', prompt: '/markdown-clair make meeting.md readable',
-      reply: 'The summary comes first and the tasks are in a table. Nobody is named for the welcome email, so I wrote “TBD”.' },
-    { id: 'plans', prompt: '/markdown-clair this table is too wide',
-      reply: 'I flipped the table in plans.md: the criteria are now rows, so it goes from 8 columns to 4. No value has changed.' },
-  ],
+// Chaque choix du site assemble des morceaux de content/<langue>/, dans cet ordre.
+const parts = {
+  tout: ['texte', 'tableau', 'etapes', 'code', 'points'],
+  tableau: ['tableau'],
+  listes: ['etapes', 'points'],
+  texte: ['texte'],
+  code: ['code'],
 };
-const demos = Object.fromEntries(Object.entries(texts).map(([lang, list]) => [lang, list.map((d) => {
-  const a = read(`${lang}/${d.id}.avant.md`), b = read(`${lang}/${d.id}.apres.md`);
-  return { ...d, file: `${d.id}.md`, lines: lines(a), newLines: lines(b),
-    avant: { preview: preview(a), source: source(a) }, apres: { preview: preview(b), source: source(b) } };
-})]));
+const side = (lang, names, version) => {
+  const text = names.map((n) => read(`${lang}/${n}.${version}.md`).trim()).join('\n\n');
+  return { preview: preview(text), source: source(text) };
+};
+const demos = Object.fromEntries(['fr', 'en'].map((lang) => [lang, Object.fromEntries(
+  Object.entries(parts).map(([id, names]) => [id, { avant: side(lang, names, 'avant'), apres: side(lang, names, 'apres') }]),
+)]));
 
 writeFileSync(new URL('public/data.js', import.meta.url),
   `// Fichier généré par build.mjs : modifier content/ ou le SKILL.md, puis lancer « npm run build ».\nconst DEMOS = ${JSON.stringify(demos, null, 1)};\nconst SKILL = ${JSON.stringify(readFileSync(new URL('../markdown-clair/SKILL.md', import.meta.url), 'utf8'))};\n`);

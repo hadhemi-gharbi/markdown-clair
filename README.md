@@ -41,7 +41,7 @@ zip -r markdown-clair.zip markdown-clair
 
 ## Le site de démonstration
 
-Le site est dans [site](site), en HTML, CSS et JavaScript simples. Les exemples sont dans `site/content/fr` et `site/content/en`, et les textes anglais de la page dans `site/public/lang.js`.
+Le site est dans [site](site), en HTML, CSS et JavaScript simples. L'exemple comparé, sans et avec le skill, est dans `site/content/fr` et `site/content/en`, et les textes anglais de la page dans `site/public/lang.js`.
 
 Après un changement des exemples ou du skill, reconstruire les données :
 

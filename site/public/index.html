@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23cdbfff'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h9' stroke='%231c1130' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=0976ea3073">
+<link rel="stylesheet" href="style.css?v=2f5b0da369">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -17,12 +17,9 @@
     <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="7" cy="5.5" r="2.2"/><circle cx="7" cy="18.5" r="2.2"/><circle cx="17" cy="9" r="2.2"/><path d="M7 7.7v8.6M17 11.2c0 3.3-10 1.5-10 5"/></symbol>
     <symbol id="i-blocks" viewBox="0 0 24 24"><path d="M4 11h9v9H4zM4 11V4h7v7M13 13h7v7h-7M15 3.5h5.5V9H15z"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11h-9l-4 4v-4H4z"/></symbol>
-    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V6M6 11.5 12 5.5l6 6"/></symbol>
-    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.3-5.2M5 4v4h4"/></symbol>
-    <symbol id="i-grip" viewBox="0 0 24 24"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M6.5 10l5.5 5.5 5.5-5.5M5 20h14"/></symbol>
-    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6zM9 12h6M9 16h4"/></symbol>
-    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
   </defs>
 </svg>
 
@@ -49,80 +46,46 @@
   </div>
 
   <div class="bar">
-    <div class="picks" role="group" aria-label="Choisir un exemple" data-label="lPick">
-      <button data-demo="0" data-t="pickTalk">Une réponse</button>
-      <button data-t="pick0" data-demo="1">Un README</button>
-      <button data-t="pick1" data-demo="2">Un compte rendu</button>
-      <button data-t="pick2" data-demo="3">Un tableau trop large</button>
+    <div class="picks" role="group" aria-label="Choisir ce qu'on compare" data-label="lPick">
+      <button data-pick="tout" data-t="pAll">Tout</button>
+      <button data-pick="tableau" data-t="pTable">Tableau</button>
+      <button data-pick="listes" data-t="pLists">Listes</button>
+      <button data-pick="texte" data-t="pText">Texte</button>
+      <button data-pick="code" data-t="pCode">Code</button>
     </div>
-    <div class="switch" role="group" aria-label="Comparer le résultat" data-label="lCompare">
-      <button data-t="without" data-side="avant">Sans le skill</button>
-      <button data-t="with" data-side="apres">Avec le skill</button>
+    <div class="opts">
+      <div class="switch" role="group" aria-label="Affichage" data-label="lView">
+        <button data-view="preview" data-t="vPreview">Aperçu</button>
+        <button data-view="source" data-t="vSource">Écriture .md</button>
+      </div>
+      <div class="switch" role="group" aria-label="Couleurs de VS Code" data-label="lTheme">
+        <button data-theme-to="dark"><svg><use href="#i-moon"/></svg><span data-t="dark">Sombre</span></button>
+        <button data-theme-to="light"><svg><use href="#i-sun"/></svg><span data-t="light">Clair</span></button>
+      </div>
     </div>
   </div>
 
-  <div class="win" role="region" aria-label="Démonstration dans une fenêtre de type VS Code" data-label="lWin">
+  <div class="win" data-theme="dark" role="region" aria-label="Le même contenu sans et avec le skill, dans une fenêtre de type VS Code" data-label="lWin">
     <div class="title"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="search"><svg><use href="#i-search"/></svg><span data-t="project">mon-projet</span></span></div>
     <div class="work">
       <div class="activity" aria-hidden="true">
-        <svg class="on"><use href="#i-files"/></svg><svg><use href="#i-search"/></svg><svg><use href="#i-branch"/></svg><svg><use href="#i-blocks"/></svg>
+        <svg><use href="#i-files"/></svg><svg><use href="#i-search"/></svg><svg><use href="#i-branch"/></svg><svg><use href="#i-blocks"/></svg><svg class="on"><use href="#i-chat"/></svg>
       </div>
-      <div class="explorer">
-        <p data-t="explorer">Explorateur</p>
-        <p class="root" data-t="project">mon-projet</p>
-        <button data-demo="1"><svg><use href="#i-file"/></svg><span data-name="1">README.md</span></button>
-        <button data-demo="2"><svg><use href="#i-file"/></svg><span data-name="2">reunion.md</span></button>
-        <button data-demo="3"><svg><use href="#i-file"/></svg><span data-name="3">offres.md</span></button>
-      </div>
-      <div class="editor">
-        <div class="tabs" role="group" aria-label="Affichage du fichier" data-label="lView">
-          <span class="talk-tab"><svg><use href="#i-chat"/></svg>Claude Code</span>
-          <button data-view="preview"><svg><use href="#i-eye"/></svg><span><span data-t="preview">Aperçu</span> <span data-file>README.md</span></span></button>
-          <button data-view="source"><svg><use href="#i-file"/></svg><span data-file>README.md</span></button>
-        </div>
-        <div class="stage" data-view="preview" data-rest="avant">
-          <div class="sheet" tabindex="0" aria-label="Contenu du fichier" data-label="lSheet">
-            <div class="layer avant"></div>
-            <div class="layer apres"></div>
-          </div>
-          <div class="cut" role="slider" tabindex="0" aria-label="Part du fichier montrée avec le skill" data-label="lCut" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span><svg><use href="#i-grip"/></svg></span></div>
-        </div>
-      </div>
-      <div class="chat">
-        <div class="chat-head"><svg><use href="#i-chat"/></svg>Claude Code</div>
-        <div class="log" aria-live="polite"></div>
-        <div class="ask">
-          <div class="typed"></div>
-          <button class="send" aria-label="Rejouer la démonstration" data-label="lReplay"><svg><use href="#i-replay"/></svg><span data-t="replay">Rejouer</span></button>
-        </div>
-      </div>
+      <section class="pane avant">
+        <h2><span data-t="without">Sans le skill</span><small data-where>Claude Code</small></h2>
+        <div class="body"><p class="me" data-t="ask">Comment installer le projet ?</p><div class="reply"></div></div>
+      </section>
+      <section class="pane apres">
+        <h2><span data-t="with">Avec le skill</span><small data-where>Claude Code</small></h2>
+        <div class="body"><p class="me" data-t="ask">Comment installer le projet ?</p><div class="reply"></div></div>
+      </section>
     </div>
-    <div class="status"><span><svg><use href="#i-branch"/></svg>main</span><span class="r"><span data-count></span><span>UTF-8</span><span>Markdown</span></span></div>
+    <div class="status"><span><svg><use href="#i-branch"/></svg>main</span><span class="r"><span>UTF-8</span><span>Markdown</span></span></div>
   </div>
-  <p data-t="note" class="note">Fais glisser la barre violette pour comparer. Les fichiers et les réponses sont des exemples écrits d'avance en suivant les règles du skill.</p>
+  <p class="note" data-t="note">Les deux côtés disent la même chose, avec les mêmes chiffres. Seule la mise en forme change. C'est un exemple écrit d'avance en suivant les règles du skill.</p>
 </section>
 
-<section class="forms" id="formes">
-  <h2 data-t="formsH">C'est le contenu qui choisit sa forme</h2>
-  <div class="pair">
-    <div><h3 data-t="p1h">Tu compares, il fait un tableau</h3><p data-t="p1r" class="raw">accueil 120 ms en local, 340 ms en prod. recherche 95 ms en local, 1210 ms en prod.</p></div>
-    <div data-t="p1o" class="md"><table><thead><tr><th>Page</th><th class="n">Local (ms)</th><th class="n">Prod (ms)</th></tr></thead><tbody><tr><td>Accueil</td><td class="n">120</td><td class="n">340</td></tr><tr><td>Recherche</td><td class="n">95</td><td class="n">1210</td></tr></tbody></table></div>
-  </div>
-  <div class="pair">
-    <div><h3 data-t="p2h">Tu expliques des étapes, il les numérote</h3><p data-t="p2r" class="raw">d'abord cloner le dépôt puis installer avec pnpm install et après lancer pnpm dev</p></div>
-    <div data-t="p2o" class="md"><ol><li>Cloner le dépôt.</li><li>Installer avec <code>pnpm install</code>.</li><li>Lancer <code>pnpm dev</code>.</li></ol></div>
-  </div>
-  <div class="pair">
-    <div><h3 data-t="p3h">Tu préviens d'un risque, il le détache</h3><p data-t="p3r" class="raw">Attention ne pas utiliser npm sinon le fichier de verrouillage est cassé!!</p></div>
-    <div data-t="p3o" class="md"><blockquote><strong>Attention :</strong> ne pas utiliser <code>npm</code>, sinon le fichier de verrouillage est cassé.</blockquote></div>
-  </div>
-  <div class="pair">
-    <div><h3 data-t="p4h">Tu réponds en deux phrases, il n'ajoute rien</h3><p data-t="p4r" class="raw">Oui, le port est libre. Tu peux lancer le serveur.</p></div>
-    <div data-t="p4o" class="md"><p>Oui, le port est libre. Tu peux lancer le serveur.</p></div>
-  </div>
-</section>
-
-<section class="keep">
+<section class="keep" id="formes">
   <h2 data-t="keepH">Il change la forme, jamais le fond</h2>
   <div>
     <p data-t="keep1">Les chiffres, les liens et le code restent ceux de ton fichier, dans ta langue et avec tes mots.</p>
@@ -149,8 +112,8 @@
 
 <footer><p data-t="foot">Démonstration indépendante, sans lien avec Microsoft ni Anthropic. La fenêtre est une reproduction.</p><a data-t="again" href="#demo">Revoir la démo</a></footer>
 
-<script src="lang.js?v=f0c07ff796"></script>
-<script src="data.js?v=1fcda29889"></script>
-<script src="app.js?v=ea561f5535"></script>
+<script src="lang.js?v=89f9cb4833"></script>
+<script src="data.js?v=4403c8f059"></script>
+<script src="app.js?v=6af2fd1446"></script>
 </body>
 </html>
