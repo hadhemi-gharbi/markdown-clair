@@ -1,6 +1,14 @@
 # markdown-clair
 
-Un skill qui rend le Markdown agréable à lire dans l'aperçu de VS Code : titres nets, tableaux clairs, listes et blocs de code propres.
+Un skill qui organise les réponses du chat dans VS Code comme un bon fichier `.md`, et qui remet en forme les fichiers `.md` : résumé d'abord, titres nets, tableaux courts, listes et blocs de code propres.
+
+## Une réponse du chat
+
+![La même réponse avant et après](exemples/reponse.png)
+
+Le texte de l'image : [avant](exemples/reponse-avant.md) et [après](exemples/reponse-apres.md). Le skill change l'organisation du texte, pas la police, les couleurs ni les bordures du panneau.
+
+## Un fichier Markdown
 
 ![Le même fichier avant et après](exemples/apercu.png)
 

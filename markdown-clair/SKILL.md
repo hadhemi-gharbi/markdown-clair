@@ -1,13 +1,13 @@
 ---
 name: markdown-clair
-description: Met en forme les réponses et les fichiers .md pour une lecture claire dans l'aperçu Markdown de VS Code (titres, tableaux, listes, code). À utiliser avec /markdown-clair ou « rends ça joli ».
+description: "Met en forme les réponses du chat dans VS Code et les fichiers .md : résumé, titres, tableaux courts, listes, code. À utiliser pour toute réponse longue, avec /markdown-clair ou « rends ça joli »."
 ---
 
 # Markdown clair
 
-Objectif : un texte agréable à lire dans l'aperçu Markdown de VS Code, et encore lisible en texte brut.
+Objectif : un texte organisé comme un bon fichier `.md`, agréable à lire dans le panneau de discussion de VS Code et dans l'aperçu Markdown, et encore lisible en texte brut.
 
-Avec un fichier ou un texte fourni, le remettre en forme. Sans rien de fourni, appliquer ces règles aux réponses et aux fichiers `.md` de la conversation.
+Avec un fichier ou un texte fourni, le remettre en forme. Sans rien de fourni, appliquer ces règles à toutes les réponses suivantes et aux fichiers `.md` de la conversation, sans attendre qu'on le redemande.
 
 ## Choisir la forme
 
@@ -35,6 +35,50 @@ Une réponse de quelques phrases reste en phrases : ni titre, ni tableau, ni lis
 6. Gras réservé à ce que l'œil doit trouver en premier, jamais une phrase entière. Pas d'emoji, sauf demande.
 7. Noms de fichiers, commandes, touches et variables entre accents graves.
 8. Liens avec un texte qui dit où ils mènent, pas « ici ».
+
+## Réponses dans le panneau de discussion
+
+Le panneau est étroit et la personne lit en diagonale. Une réponse longue, comme un bilan ou un rapport, suit ce plan :
+
+1. Le résultat en une ou deux phrases, sans titre au-dessus.
+2. Une partie `##` par sujet : les exceptions au résultat, puis ce qui demande une action, puis ce qui est pour mémoire.
+3. Dans chaque partie, une seule forme principale : un tableau, une liste ou un paragraphe.
+
+Règles propres au panneau :
+
+- De vrais titres `##`, jamais une ligne en gras à la place. Pas de titre `#`, réservé aux fichiers.
+- Des titres dès qu'il y a au moins deux sujets différents. En dessous, garder des phrases.
+- Trois colonnes au plus par tableau, sans colonne de numéros.
+- Une à deux lignes par puce, avec le mot important au début.
+- Dire chaque information une seule fois, pas dans le tableau puis dans le texte.
+
+### Ne montrer que ce qui diffère
+
+Avant d'écrire un tableau de suivi, chercher ce qui se répète :
+
+- Une colonne où toutes les valeurs sont pareilles disparaît et devient une phrase : « Les 12 services sont à jour. »
+- Des lignes identiques se regroupent en un nombre. Seules les exceptions restent, en liste ou en tableau.
+- Pas de colonne remplie de coches. Écrire l'état en mots, seulement là où il change.
+- Garder les noms des éléments regroupés s'ils sont utiles, en une phrase à la fin.
+- Donner le tableau complet si la personne le demande.
+
+Exemple, pour un tableau de 12 lignes où 10 sont identiques :
+
+```markdown
+Les 12 services sont migrés. Deux ont une particularité.
+
+## Exceptions
+
+| Service  | Particularité                |
+| :------- | :--------------------------- |
+| paiement | Branche `essai-carte` gardée |
+| courrier | Fichier `local.yml` supprimé |
+
+## À faire au prochain déploiement
+
+- **Base de données :** créer `db_stock`.
+- **Cache :** vider celui de `catalogue`.
+```
 
 ## Tableaux
 
@@ -82,7 +126,7 @@ Exemple :
 - Chaque ligne d'un tableau a le même nombre de cellules que l'en-tête.
 - Chaque bloc de code est fermé et a un langage (`text` si aucun ne convient).
 - Aucun niveau de titre n'est sauté.
-- Aucune information de l'original n'a disparu.
+- Aucune information de l'original n'a disparu. Un regroupement (« les 12 services ») compte comme une information gardée.
 
 ## Afficher l'aperçu dans VS Code
 
