@@ -1,0 +1,5 @@
+La migration est terminée pour les 12 services (accueil, catalogue, panier, paiement, livraison, stock, clients, courrier, recherche, avis, factures, statistiques), tout est sur la branche principale mais rien n'est encore déployé. Pour paiement, j'ai gardé la branche `essai-carte` ouverte, comme tu l'as demandé. Pour courrier, j'ai supprimé le fichier `local.yml` qui ne servait plus. Pour recherche, 4 tests échouent, mais ils échouaient déjà avant la migration.
+
+Côté temps de réponse, recherche passe de 1210 à 460 ms, statistiques de 890 à 520 ms, paiement de 510 à 390 ms, catalogue de 420 à 180 ms et courrier de 280 à 270 ms.
+
+Avant la mise en ligne, il faut sauvegarder la base (compte 5 minutes, sans couper le service), puis créer la base du stock avec `createdb db_stock`, à faire une fois par environnement, puis vider le cache du catalogue avec `npm run cache:clear -- catalogue`, sinon les anciens prix restent affichés, et enfin déployer avec `npm run deploy`, un service à la fois, paiement en dernier.

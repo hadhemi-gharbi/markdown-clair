@@ -82,7 +82,7 @@ Les polices Anybody et Hanken Grotesk sont sous [licence OFL](markdown-clair/mod
 
 ## Le site de démonstration
 
-Le site est dans [site](site), en HTML, CSS et JavaScript simples. L'exemple comparé, sans et avec le skill, est dans `site/content/fr` et `site/content/en`, et les textes anglais de la page dans `site/public/lang.js`.
+Le site est dans [site](site), en HTML, CSS et JavaScript simples. Les réponses comparées, sans et avec le skill, sont dans `site/content/fr` et `site/content/en`. Les pages françaises viennent de `exemples`, et les textes anglais du site sont dans `site/public/lang.js`. La construction copie aussi `markdown-clair.zip`, que le site propose en téléchargement.
 
 Après un changement des exemples ou du skill, reconstruire les données :
 

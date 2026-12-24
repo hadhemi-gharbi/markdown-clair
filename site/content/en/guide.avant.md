@@ -1,0 +1,3 @@
+Your commit isn't lost, Git keeps deleted commits for several weeks. Run `git reflog` and look for the line with your commit message, then `git branch rescue a1b2c3d`, replacing the identifier with the one from your list, then `git cherry-pick rescue` to copy it to the end of the current branch.
+
+If the third command reports a conflict, the same passage changed on both sides: open the files it lists, keep the right version, then run `git add src/cart.ts` and `git cherry-pick --continue`. To cancel, `git cherry-pick --abort` puts your branch back as it was, and the `rescue` branch stays. Be careful not to run `git gc` before you have created the rescue branch: that command cleans up and can erase commits that nothing holds on to any more.

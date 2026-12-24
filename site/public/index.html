@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Démo markdown-clair</title>
-<meta name="description" content="Un skill qui rend les fichiers Markdown clairs dans l'aperçu de VS Code. Démonstration sans et avec le skill.">
+<meta name="description" content="Un skill pour Claude Code qui transforme une longue réponse ou un fichier .md en page web dessinée comme une affiche. Démonstration sans et avec le skill.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23cdbfff'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h9' stroke='%231c1130' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=d6f866fa67">
+<link rel="stylesheet" href="style.css?v=4ea6b4bda4">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -37,7 +37,7 @@
 </svg>
 
 <header class="top">
-  <a class="mark" href="#demo">markdown-clair</a>
+  <p class="brand"><a class="mark" href="#demo">markdown-clair</a> <span><span data-t="by">par</span> <a href="https://hadhamigharbi.dev">Hadhami Gharbi</a></span></p>
   <nav aria-label="Sections">
     <a data-t="navForms" href="#formes">Ce qu'il change</a>
     <a data-t="navInstall" href="#installer">Installer</a>
@@ -52,25 +52,21 @@
 <section class="hero" id="demo">
   <div class="intro">
     <div>
-      <h1 data-t="h1">Ton Markdown, enfin agréable à lire</h1>
-      <p data-t="intro">Les longues réponses de Claude Code arrivent souvent en blocs serrés. Ce skill les range en tableaux, listes et titres, sans changer le contenu.</p>
+      <h1 data-t="h1">Tes longues réponses deviennent de vraies pages</h1>
+      <p data-t="intro">Les longues réponses de Claude Code arrivent souvent en blocs serrés. Ce skill en fait une page web dessinée comme une affiche : la conclusion en géant, puis des formes choisies selon le contenu.</p>
     </div>
     <button class="again" data-play><svg><use href="#i-again"/></svg><span></span></button>
   </div>
 
   <div class="bar">
     <div class="picks" role="group" aria-label="Choisir ce qu'on compare" data-label="lPick">
-      <button data-pick="tout" data-t="pAll">Tout</button>
-      <button data-pick="tableau" data-t="pTable">Tableau</button>
-      <button data-pick="listes" data-t="pLists">Listes</button>
-      <button data-pick="texte" data-t="pText">Texte</button>
-      <button data-pick="code" data-t="pCode">Code</button>
+      <button data-pick="bilan" data-t="pReport">Un bilan</button>
+      <button data-pick="comparaison" data-t="pCompare">Une comparaison</button>
+      <button data-pick="guide" data-t="pGuide">Un guide</button>
+      <button data-pick="reunion" data-t="pFile">Un fichier .md</button>
     </div>
     <div class="opts">
-      <div class="switch" role="group" aria-label="Affichage" data-label="lView">
-        <button data-view="preview" data-t="vPreview">Aperçu</button>
-        <button data-view="source" data-t="vSource">Écriture .md</button>
-      </div>
+      <a class="open" target="_blank" rel="noopener" data-t="openPage">Ouvrir la page en grand</a>
       <div class="switch" role="group" aria-label="Couleurs de VS Code" data-label="lTheme">
         <button data-theme-to="dark"><svg><use href="#i-moon"/></svg><span data-t="dark">Sombre</span></button>
         <button data-theme-to="light"><svg><use href="#i-sun"/></svg><span data-t="light">Clair</span></button>
@@ -91,9 +87,9 @@
         <div class="screen">
           <svg class="wall" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#3a2370" d="M0 0h1200v700H0z"/><circle cx="880" cy="250" r="120" fill="#cdbfff"/><path fill="#5a3fa8" d="M0 420c200-120 380-90 560-10s400 60 640-90v380H0z"/><path fill="#432a83" d="M0 520c220-90 420-20 640 20s380-20 560-90v250H0z"/><path fill="#2b1a4d" d="M0 620c260-70 520 10 760 0s320-50 440-70v150H0z"/></svg>
           <div class="panel" aria-hidden="true"><span class="spaces"><i></i><i></i><i></i></span><time></time><span class="tray"><svg><use href="#i-wifi"/></svg><svg><use href="#i-sound"/></svg></span></div>
-          <div class="dock" aria-hidden="true"><i><svg><use href="#i-folder"/></svg></i><i><svg><use href="#i-globe"/></svg></i><i class="app"><svg><use href="#i-editor"/></svg></i><i><svg><use href="#i-term"/></svg></i><i class="last"><svg><use href="#i-grid"/></svg></i></div>
+          <div class="dock" aria-hidden="true"><i><svg><use href="#i-folder"/></svg></i><i class="net"><svg><use href="#i-globe"/></svg></i><i class="app"><svg><use href="#i-editor"/></svg></i><i><svg><use href="#i-term"/></svg></i><i class="last"><svg><use href="#i-grid"/></svg></i></div>
 
-          <div class="win" data-theme="dark" data-side="apres" role="region" aria-label="Le même contenu sans et avec le skill, dans une fenêtre de type VS Code" data-label="lWin">
+          <div class="win" data-theme="dark" data-side="apres" role="region" aria-label="Deux réponses au même sujet, sans et avec le skill, dans une fenêtre de type VS Code" data-label="lWin">
             <div class="title"><span class="search"><svg><use href="#i-search"/></svg><span data-t="project">mon-projet</span></span><span class="ctl" aria-hidden="true"><svg><use href="#i-min"/></svg><svg><use href="#i-max"/></svg><svg><use href="#i-close"/></svg></span></div>
             <div class="sides" role="group" aria-label="Version affichée" data-label="lSides">
               <i class="pill" aria-hidden="true"></i>
@@ -103,16 +99,20 @@
             <div class="work">
               <div class="activity" aria-hidden="true"><svg><use href="#i-files"/></svg><svg><use href="#i-search"/></svg><svg><use href="#i-branch"/></svg><svg><use href="#i-blocks"/></svg><svg class="on"><use href="#i-chat"/></svg></div>
               <section class="pane avant">
-                <h2><span data-t="without">Sans le skill</span><small data-where>Claude Code</small></h2>
-                <div class="body" tabindex="0" role="group" aria-label="Réponse sans le skill" data-label="lBefore"><div class="flow"><p class="me" data-t="ask">Comment installer le projet ?</p><div class="reply"></div></div></div>
+                <h2><span data-t="without">Sans le skill</span><small data-where></small></h2>
+                <div class="body" tabindex="0" role="group" aria-label="Réponse sans le skill" data-label="lBefore"><div class="flow"><p class="me"></p><div class="reply"></div></div></div>
               </section>
               <section class="pane apres">
-                <h2><span data-t="with">Avec le skill</span><small data-where>Claude Code</small></h2>
-                <div class="body" tabindex="0" role="group" aria-label="Réponse avec le skill" data-label="lAfter"><div class="flow"><p class="me cmd">/markdown-clair</p><div class="reply"></div></div></div>
+                <h2><span data-t="with">Avec le skill</span><small>Claude Code</small></h2>
+                <div class="body" tabindex="0" role="group" aria-label="Réponse avec le skill" data-label="lAfter"><div class="flow"><p class="me cmd">/markdown-clair:markdown-clair <span data-request></span></p><div class="reply"></div></div></div>
               </section>
             </div>
-            <div class="ask" aria-hidden="true"><span class="hint" data-t="hint">Écris à Claude Code</span><span class="typed">/markdown-clair</span><i class="send"><svg><use href="#i-send"/></svg></i></div>
+            <div class="ask" aria-hidden="true"><span class="hint" data-t="hint">Écris à Claude Code</span><span class="typed">/markdown-clair:markdown-clair <span data-request></span></span><i class="send"><svg><use href="#i-send"/></svg></i></div>
             <div class="status"><span><svg><use href="#i-branch"/></svg>main</span><span class="r"><span>UTF-8</span><span>Markdown</span></span></div>
+          </div>
+          <div class="web" data-theme="dark" role="region" aria-label="La page fabriquée par le skill, dans un navigateur" data-label="lWeb">
+            <div class="title"><span class="search"><svg><use href="#i-globe"/></svg><span data-address></span></span><span class="ctl" aria-hidden="true"><svg><use href="#i-min"/></svg><svg><use href="#i-max"/></svg><svg><use href="#i-close"/></svg></span></div>
+            <div class="view" tabindex="0" role="group" aria-label="Page à faire défiler" data-label="lScroll"><div class="page"></div></div>
           </div>
           <svg class="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5v17l4.5-4 3 6.5 3-1.400-3-6.300h6Z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg>
           <div class="off" aria-hidden="true"></div>
@@ -124,11 +124,11 @@
   <div class="under">
     <div>
       <h2 data-t="tryH">Essaie-le sur ta prochaine réponse</h2>
-      <p class="note" data-t="note">Les deux côtés disent la même chose, avec les mêmes chiffres. Seule la mise en forme change. C'est un exemple écrit d'avance en suivant les règles du skill.</p>
+      <p class="note" data-t="note">Les deux côtés partent du même contenu, avec les mêmes chiffres. Les exemples sont inventés et préparés d'avance, avec le modèle de page du skill.</p>
     </div>
     <div class="side">
-      <button class="cta" data-download><svg><use href="#i-down"/></svg><span data-t="download">Télécharger le skill</span></button>
-      <p class="msg" role="status" data-t="oneFile">Un seul fichier texte à ajouter, rien d'autre à installer.</p>
+      <a class="cta" href="markdown-clair.zip?v=a832e1ee95" download data-download><svg><use href="#i-down"/></svg><span data-t="download">Télécharger le skill</span></a>
+      <p class="msg" role="status" data-t="oneFile">Un petit dossier à ranger, ou deux commandes à taper.</p>
     </div>
   </div>
 </section>
@@ -136,9 +136,9 @@
 <section class="keep" id="formes">
   <h2 data-t="keepH">Il change la forme, jamais le fond</h2>
   <div>
-    <p data-t="keep1">Les chiffres, les liens et le code restent ceux de ton fichier, dans ta langue et avec tes mots.</p>
-    <p data-t="keep2">S'il manque une valeur, il ne l'invente pas : la case dit <mark>non mesuré</mark> ou <mark>à préciser</mark>.</p>
-    <p data-t="keep3">S'il voit une erreur de fond, il te la signale au lieu de la corriger en silence.</p>
+    <p data-t="keep1">Les chiffres, les liens et le code restent ceux de départ, dans ta langue.</p>
+    <p data-t="keep2">S'il manque une valeur, il ne l'invente pas : la page dit <mark>à préciser</mark>.</p>
+    <p data-t="keep3">Le chat garde son apparence habituelle. Tu y lis un résumé court, et le design est dans la page qui s'ouvre dans ton navigateur.</p>
   </div>
 </section>
 
@@ -147,6 +147,7 @@
     <h2 data-t="instH">Installe-le dans Claude Code</h2>
     <p data-t="instP">Tape ces commandes l'une après l'autre dans Claude Code. Il n'y a rien à télécharger ni à ranger.</p>
     <p data-t="instVs">Dans le panneau de VS Code, tu peux aussi le faire à la souris : tape <code>/plugins</code>, ajoute <code>hadhemi-gharbi/markdown-clair</code> dans l'onglet Marketplaces, puis clique sur Install dans l'onglet Plugins. Passe ensuite à l'étape 3.</p>
+    <p data-t="instUp">Tu l'as déjà ? Pour recevoir les pages, tape <code>/plugin</code>, choisis <code>markdown-clair</code> dans l'onglet Marketplaces, puis Update marketplace. Finis par <code>/reload-plugins</code>.</p>
     <p class="only-en" lang="en">The skill’s own instructions are written in French. It keeps your files in the language they are written in.</p>
   </div>
   <div class="side">
@@ -154,7 +155,7 @@
       <li><b data-t="s1">Ajoute le dépôt.</b><span class="line"><code>/plugin marketplace add hadhemi-gharbi/markdown-clair</code><button data-line data-t="copyLine">Copier</button></span></li>
       <li><b data-t="s2">Installe le skill.</b><span class="line"><code>/plugin install markdown-clair@markdown-clair</code><button data-line data-t="copyLine">Copier</button></span></li>
       <li><b data-t="s3">Charge-le.</b><span class="line"><code>/reload-plugins</code><button data-line data-t="copyLine">Copier</button></span><span data-t="s3b">Ou ferme Claude Code, puis rouvre-le. Tape <code>/markdown</code> : <code>markdown-clair</code> doit apparaître dans la liste.</span></li>
-      <li><b data-t="s4">Appelle-le avec ta demande.</b><span data-t="s4b">Écris toujours ta demande sur la même ligne. Tapé seul, il n'affiche rien de spécial.</span><span class="line"><code data-t="ex1">/markdown-clair:markdown-clair compare React, Vue et Angular : prix, difficulté, usage, puis donne les étapes pour commencer</code><button data-line data-t="copyLine">Copier</button></span><span data-t="s4c">Ou avec un de tes fichiers :</span><span class="line"><code data-t="ex2">/markdown-clair:markdown-clair remets en forme README.md</code><button data-line data-t="copyLine">Copier</button></span></li>
+      <li><b data-t="s4">Appelle-le avec ta demande.</b><span data-t="s4b">Écris ta demande sur la même ligne. Tapé seul, il n'affiche rien tout de suite : il s'applique à tes réponses suivantes.</span><span class="line"><code data-t="ex1">/markdown-clair:markdown-clair compare React, Vue et Angular : prix, difficulté, usage, puis donne les étapes pour commencer</code><button data-line data-t="copyLine">Copier</button></span><span data-t="s4c">Ou avec un de tes fichiers, pour le ranger et créer sa page :</span><span class="line"><code data-t="ex2">/markdown-clair:markdown-clair remets en forme README.md</code><button data-line data-t="copyLine">Copier</button></span></li>
     </ol>
     <p class="msg" role="status"></p>
   </div>
@@ -166,18 +167,17 @@
         <li data-t="z1">Dézippe le dossier dans tes skills personnels. Tu dois obtenir <code>~/.claude/skills/markdown-clair/SKILL.md</code></li>
         <li data-t="z2">Appelle-le avec <code>/markdown-clair</code>, suivi de ta demande.</li>
       </ol>
-      <button class="cta" data-download><svg><use href="#i-down"/></svg><span data-t="download">Télécharger le skill</span></button>
-      <button data-t="copy" class="ghost" data-copy>Copier le fichier SKILL.md</button>
+      <a class="cta" href="markdown-clair.zip?v=a832e1ee95" download data-download><svg><use href="#i-down"/></svg><span data-t="download">Télécharger le skill</span></a>
       <p class="msg" role="status"></p>
     </div>
   </details>
 </section>
 </main>
 
-<footer><p data-t="foot">Démonstration indépendante, sans lien avec Microsoft ni Anthropic. L'ordinateur portable et ses fenêtres sont dessinés.</p><a data-t="again" href="#demo">Revoir la démo</a></footer>
+<footer><p data-t="foot">Démonstration indépendante, sans lien avec Microsoft ni Anthropic. L'ordinateur portable et ses fenêtres sont dessinés.</p><p><span data-t="made">Créé par</span> <a href="https://hadhamigharbi.dev">Hadhami Gharbi</a></p><a data-t="again" href="#demo">Revoir la démo</a></footer>
 
-<script src="lang.js?v=480a8ce5e1"></script>
-<script src="data.js?v=c2417b5392"></script>
-<script src="app.js?v=7c00125472"></script>
+<script src="lang.js?v=86991eb47c"></script>
+<script src="data.js?v=bd58e0b878"></script>
+<script src="app.js?v=6158b69d8d"></script>
 </body>
 </html>

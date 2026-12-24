@@ -1,0 +1,33 @@
+<header class="rose" lang="en">
+<h1><span>All migrated</span> <span>Nothing deployed</span></h1>
+<p>The 12 services are ready on the main branch. Four steps remain before going live, and three services to watch.</p>
+</header>
+<section class="nuit">
+<h2>12 services, 3 to watch</h2>
+<div class="mots"><span>home</span> <span>catalog</span> <span>cart</span> <b>payment</b> <span>delivery</span> <span>stock</span> <span>customers</span> <b>mail</b> <b>search</b> <span>reviews</span> <span>invoices</span> <span>statistics</span></div>
+<div class="notes">
+<div><h3>payment: branch kept</h3><p><code>card-test</code> stays open, as you asked.</p></div>
+<div><h3>mail: file deleted</h3><p><code>local.yml</code> was no longer used.</p></div>
+<div><h3>search: 4 tests fail</h3><p>They were already failing before the migration.</p></div>
+</div>
+</section>
+<section class="lilas">
+<h2>Pages respond faster</h2>
+<p>Outline: response time before. Solid: after.</p>
+<ul class="barres" style="--max:1210">
+<li style="--avant:1210;--v:460"><b>search</b><div><i></i><span>1210 to 460 ms</span></div></li>
+<li style="--avant:890;--v:520"><b>statistics</b><div><i></i><span>890 to 520 ms</span></div></li>
+<li style="--avant:510;--v:390"><b>payment</b><div><i></i><span>510 to 390 ms</span></div></li>
+<li style="--avant:420;--v:180"><b>catalog</b><div><i></i><span>420 to 180 ms</span></div></li>
+<li style="--avant:280;--v:270"><b>mail</b><div><i></i><span>280 to 270 ms</span></div></li>
+</ul>
+</section>
+<section class="foret">
+<h2>Before going live</h2>
+<ol class="etapes">
+<li><h3>Back up the database</h3><p>Allow 5 minutes, with no downtime.</p></li>
+<li><h3>Create the stock database</h3><p>Once per environment.</p><pre><code>createdb db_stock</code></pre></li>
+<li><h3>Clear the catalog cache</h3><p>Otherwise the old prices stay on screen.</p><pre><code>npm run cache:clear -- catalog</code></pre></li>
+<li><h3>Deploy</h3><p>One service at a time, payment last.</p><pre><code>npm run deploy</code></pre></li>
+</ol>
+</section>

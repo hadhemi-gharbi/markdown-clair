@@ -1,0 +1,25 @@
+<header class="rose" lang="en">
+<h1><span>Your commit</span> <span>isn't lost</span></h1>
+<p>Git keeps deleted commits for several weeks. You can get it back with three commands.</p>
+</header>
+<section class="foret">
+<h2>Get it back</h2>
+<ol class="etapes">
+<li><h3>List the latest moves</h3><p>Look for the line with your commit message.</p><pre><code>git reflog</code></pre></li>
+<li><h3>Put it somewhere safe</h3><p>Replace the identifier with the one from your list.</p><pre><code>git branch rescue a1b2c3d</code></pre></li>
+<li><h3>Put it back in your branch</h3><p>The commit is copied to the end of the current branch.</p><pre><code>git cherry-pick rescue</code></pre></li>
+</ol>
+</section>
+<section class="papier">
+<h2>If the third command reports a conflict</h2>
+<p>The same passage changed on both sides. Open the files it lists, keep the right version, then finish:</p>
+<pre><code>git add src/cart.ts
+git cherry-pick --continue</code></pre>
+<h3>To cancel</h3>
+<p>The command <code>git cherry-pick --abort</code> puts your branch back as it was. The <code>rescue</code> branch stays.</p>
+</section>
+<section class="nuit">
+<h2>What not to do</h2>
+<blockquote>Don't run git gc before you have created the rescue branch.</blockquote>
+<p>That command cleans up and can erase commits that nothing holds on to any more.</p>
+</section>

@@ -1,0 +1,3 @@
+Pour tes 8 personnes et ton budget de 60 € par mois, je te conseille Atelier. Solo coûte 12 € par mois mais il est limité à 1 seule personne, avec 20 Go de stockage, une sauvegarde à la main et une assistance par e-mail. Atelier coûte 48 € par mois pour 10 personnes, avec 250 Go, une sauvegarde chaque nuit et une assistance par e-mail en 24 h. Studio coûte 95 € par mois, sans limite de personnes, avec 2 To, une sauvegarde chaque heure et une assistance par téléphone, mais il dépasse ton budget.
+
+Si tu passes à plus de 10 personnes, il faudra prendre Studio, car Atelier s'arrête là. Et si tu travailles sans équipe, Solo suffit, mais il faudra penser à sauvegarder toi-même.

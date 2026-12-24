@@ -1,31 +1,65 @@
 {
   const $ = (s) => document.querySelector(s), $$ = (s) => document.querySelectorAll(s);
   const win = $('.win');
-  let pick = 'tout', view = 'preview', lang = 'fr', ui = UI.fr;
+  let pick = 'bilan', lang = 'fr', ui = UI.fr;
 
   const press = (sel, key, value) => $$(sel).forEach((b) => b.setAttribute('aria-pressed', b.dataset[key] === value));
   const load = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
   const save = (key, value) => { try { localStorage.setItem(key, value); } catch { /* stockage indisponible */ } };
 
-  const PARTS = { tout: ['texte', 'tableau', 'etapes', 'code', 'points'], tableau: ['tableau'], listes: ['etapes', 'points'], texte: ['texte'], code: ['code'] };
+  // La page fabriquée par le skill : affichée en entier dans .page, réduite à la largeur de la fenêtre.
+  // Rend une promesse : le haut de chaque section, en pixels à l'écran.
+  let page, ready;
+  function fit() {
+    const doc = page?.contentDocument;
+    if (!doc?.body) return [];
+    const box = $('.view').clientWidth, wide = small.matches ? 400 : 1180, k = box / wide;
+    page.style.width = `${wide}px`;
+    page.style.height = `${doc.body.offsetHeight}px`;
+    page.style.transform = `scale(${k})`;
+    $('.page').style.height = `${doc.body.offsetHeight * k}px`;
+    const max = $('.page').offsetHeight - $('.view').clientHeight;
+    return [...doc.querySelectorAll('section')].map((e) => Math.min(e.offsetTop * k, max));
+  }
+  function openPage() {
+    const url = `pages/${lang}/${pick}.html`;
+    $('.open').href = url;
+    if (page?.getAttribute('src') === url) return;
+    const frame = document.createElement('iframe');
+    frame.inert = true; // la fenêtre .view défile, pas la page
+    frame.title = ui.asks[pick][2];
+    frame.style.width = small.matches ? '400px' : '1180px';
+    frame.src = url;
+    page = frame;
+    ready = new Promise((done) => frame.addEventListener('load', async () => {
+      if (page !== frame) return;
+      await frame.contentDocument.fonts.ready;
+      requestAnimationFrame(() => { if (page === frame) { frame.classList.add('on'); done(fit()); } });
+    }));
+    $('.page').replaceChildren(frame);
+    $('.view').scrollTop = 0;
+  }
 
   function draw() {
+    const [ask, request, address, file] = ui.asks[pick];
     for (const side of ['avant', 'apres']) {
       const el = $(`.${side} .reply`);
-      el.className = `reply ${view === 'preview' ? 'md' : 'src'}`;
-      // Contenu généré par build.mjs, jamais par un visiteur.
-      el.innerHTML = PARTS[pick].map((p) => `<div class="part">${DEMOS[lang][p][side][view]}</div>`).join(view === 'source' ? '<span class="ln"> </span>' : '');
+      el.className = 'reply md';
+      el.innerHTML = DEMOS[lang][pick][side]; // contenu généré par build.mjs, jamais par un visiteur
       el.querySelectorAll('a').forEach((a) => a.removeAttribute('href'));
       $(`.${side} .body`).scrollTop = 0;
     }
-    win.dataset.view = view;
-    $$('[data-where]').forEach((w) => { w.textContent = view === 'preview' ? 'Claude Code' : ui.file; });
+    $('.avant .me').textContent = ask;
+    $('.avant .me').hidden = !ask;
+    $('[data-where]').textContent = file || 'Claude Code';
+    $$('[data-request]').forEach((e) => { e.textContent = request; });
+    $('[data-address]').textContent = address;
     press('[data-pick]', 'pick', pick);
-    press('.bar [data-view]', 'view', view);
+    openPage();
   }
 
   function setTheme(to) {
-    win.dataset.theme = to;
+    win.dataset.theme = $('.web').dataset.theme = to;
     press('[data-theme-to]', 'themeTo', to);
   }
   function setSide(to) { // sur téléphone, une version à la fois
@@ -54,70 +88,43 @@
   function finish() {
     anims.forEach((a) => a.cancel());
     anims = [];
-    $$('.fly').forEach((f) => f.remove());
     running = false;
     label();
   }
 
-  // Chaque paragraphe serré quitte la gauche et se range à droite. Rend l'instant de fin et les suivis de défilement.
-  function carry(start, gap, total) {
-    const work = $('.work').getBoundingClientRect(), box = (el) => el.getBoundingClientRect();
-    const from = [...$$('.avant .part')], to = [...$$('.apres .part')];
-    const pan = { avant: [[0, 0]], apres: [[0, 0]] }, last = { avant: 0, apres: 0 };
-    const rest = { avant: $('.avant .body').scrollTop, apres: $('.apres .body').scrollTop }; // défilement final
-    const follow = (side, el, t) => {
-      const body = box($(`.${side} .body`)), y = Math.max(last[side], box(el).bottom + rest[side] - body.bottom + 18, 0);
-      if (y > last[side]) { pan[side].push([t, last[side], INOUT], [t + 420, y]); last[side] = y; }
-      return y;
-    };
-    to.forEach((part, i) => {
-      const t = start + i * gap, src = from[i];
-      const yl = follow('avant', src, t - 260), yr = follow('apres', part, t - 60);
-      let land = t;
-      if (!small.matches) {
-        const a = box(src), b = box(part), fly = document.createElement('div');
-        fly.className = 'md fly';
-        fly.setAttribute('aria-hidden', 'true');
-        fly.append(src.cloneNode(true));
-        Object.assign(fly.style, { left: `${a.left - work.left}px`, top: `${a.top + rest.avant - work.top - yl}px`, width: `${a.width}px` });
-        $('.work').append(fly);
-        const go = `translate(${b.left - a.left}px, ${b.top + rest.apres - yr - a.top - rest.avant + yl}px)`;
-        track(fly, 'transform', [[t + 120, 'none', INOUT], [t + 620, go]], total);
-        track(fly, 'opacity', [[t - 120, 0], [t + 60, 1], [t + 460, 1], [t + 680, 0]], total);
-        land = t + 480;
-      }
-      const table = part.querySelector('table');
-      if (table) track(table, 'opacity', [[land, 0], [land + 160, 1]], total);
-      let at = land;
-      part.querySelectorAll('h2, p, tr, li, pre').forEach((el, n) => {
-        track(el, 'opacity', [[at, 0], [at + 260, 1]], total);
-        track(el, 'transform', [[at, 'translateY(12px)', OUT], [at + 480, 'none']], total);
-        at += Math.max(70 - n * 6, 34);
-      });
+  // Fait défiler la page, une section après l'autre, puis revient en haut.
+  const PAN = 6400;
+  function pan(from, total) {
+    const mine = anims;
+    ready.then((tops) => {
+      if (mine !== anims || !mine.length) return;
+      const stops = [...new Set(tops)].slice(0, 4), steps = [[from, 0, INOUT]];
+      stops.forEach((y, i) => { const t = from + i * 1350; steps.push([t + 800, y], [t + 1350, y, INOUT]); });
+      steps.push([from + stops.length * 1350 + 900, 0]);
+      track($('.page'), 'transform', steps.map(([t, y, e]) => [t, `translateY(${-y}px)`, e]), total);
+      const a = mine.at(-1);
+      a.currentTime = mine[0].currentTime;
+      if (mine[0].playState === 'running') a.play();
     });
-    return { end: start + (to.length - 1) * gap + 1300, pan, last, rest };
   }
-  function rewind(c, total) {
-    for (const side of ['avant', 'apres']) {
-      if (!c.last[side]) continue;
-      track($(`.${side} .flow`), 'transform', [...c.pan[side], [c.end, c.last[side], INOUT], [c.end + 900, c.rest[side]]].map(([t, y, e]) => [t, `translateY(${c.rest[side] - y}px)`, e]), total);
-    }
+  // Le visiteur prend la main : la page reste où elle est.
+  function grab() {
+    if (!anims.length) return;
+    const y = -new DOMMatrix(getComputedStyle($('.page')).transform).m42;
+    finish();
+    $('.view').scrollTop = y;
   }
 
   function scene() {
     finish();
-    pick = 'tout'; view = 'preview'; draw(); setSide('apres');
-    const phone = small.matches, T = 5900, gap = phone ? 620 : 900;
-    const open = 1000, total = open + T + 700 + 4 * gap + 1300 + 900;
+    draw(); setSide('apres');
+    const phone = small.matches, T = 5900;
+    const open = 1000, total = open + T + 3100 + PAN;
     lead = open; // tout ce qui suit attend que le portable soit ouvert
     const rect = (s) => $(s).getBoundingClientRect(), scr = rect('.screen');
     const centre = (s) => { const r = rect(s); return [r.left - scr.left + r.width / 2, r.top - scr.top + r.height / 2]; };
-    const [ax, ay] = centre('.dock .app'), [sx, sy] = centre('.send'), w = rect('.win');
-    // À la fin, le tableau est visible en entier. Tout est mesuré avant la première animation.
-    const body = $('.apres .body');
-    body.scrollTop = Math.max(0, $('.apres table').getBoundingClientRect().bottom - body.getBoundingClientRect().bottom + 16);
+    const [ax, ay] = centre('.dock .app'), [sx, sy] = centre('.send'), [nx, ny] = centre('.net'), w = rect('.win'), web = rect('.web');
     const half = rect('.apres').width;
-    rewind(carry(T + 760, gap, total), total);
     const at = (x, y) => `translate(${x}px, ${y}px)`;
 
     // Caméra : le portable fermé, la pièce entière, puis on s'approche de l'écran quand VS Code s'ouvre.
@@ -145,10 +152,10 @@
     const reveal = (el, t, y = 10) => { track(el, 'opacity', [[t, 0], [t + 240, 1]], total); track(el, 'transform', [[t, `translateY(${y}px)`, OUT], [t + 480, 'none']], total); };
     reveal($('.avant .me'), 2100);
     let t = 2550;
-    $$('.avant .part').forEach((p, n) => { reveal(p, t, 6); t += 190 - n * 25; });
+    $$('.avant .reply > *').forEach((p) => { reveal(p, t, 6); t += 190; });
 
     // La commande, tapée puis envoyée.
-    const n = 15, t0 = 3950, t1 = 4900;
+    const n = 30, t0 = 3950, t1 = 4900;
     track($('.hint'), 'opacity', [[t0 - 1, 1], [t0, 0], [5750, 0], [6000, 1]], total);
     const typed = $('.typed');
     track(typed, 'opacity', [[t0 - 1, 0], [t0, 1], [5700, 1], [5760, 0]], total);
@@ -168,6 +175,15 @@
       track($('.apres'), 'transform', [[T - 150, 'translateX(101%)', INOUT], [T + 400, 'none']], total);
     }
     reveal($('.apres .me'), T + 200);
+    reveal($('.apres .reply'), T + 800);
+
+    // La page s'ouvre dans le navigateur, depuis son icône, puis défile.
+    const b = T + 1500, pageWin = $('.web');
+    track($('.net'), 'transform', [[b - 90, 'none'], [b, 'scale(.82)', OUT], [b + 260, 'none']], total);
+    pageWin.style.transformOrigin = `${nx - (web.left - scr.left)}px ${ny - (web.top - scr.top)}px`;
+    track(pageWin, 'transform', [[b, 'scale(.08)', OUT], [b + 700, 'none']], total);
+    track(pageWin, 'opacity', [[b, 0], [b + 160, 1]], total);
+    pan(b + 1600, total);
     start();
   }
 
@@ -186,12 +202,13 @@
     draw();
     show();
     if (calm.matches) return;
-    const total = 2600;
-    if (view === 'preview' && pick !== 'tout') rewind(carry(130, 240, total), total);
-    else $$('.apres .part').forEach((p, i) => {
-      track(p, 'opacity', [[i * 45, 0], [i * 45 + 220, 1]], total);
-      track(p, 'transform', [[i * 45, 'translateY(10px)', OUT], [i * 45 + 420, 'none']], total);
-    });
+    const total = 1300 + PAN;
+    const rise = (el, t) => { track(el, 'opacity', [[t, 0], [t + 220, 1]], total); track(el, 'transform', [[t, 'translateY(10px)', OUT], [t + 420, 'none']], total); };
+    [...$$('.avant .me, .avant .reply > *')].forEach((el, i) => rise(el, i * 45));
+    rise($('.apres .me'), 60);
+    rise($('.apres .reply'), 160);
+    track($('.web'), 'transform', [[0, 'translateY(26px) scale(.97)', OUT], [620, 'none']], total);
+    pan(1200, total);
     anims.forEach((a) => a.play());
     const mine = anims;
     Promise.all(mine.map((a) => a.finished)).then(() => { if (mine === anims) finish(); }, () => {});
@@ -211,7 +228,6 @@
   $('.panel time').textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
 
   $$('[data-pick]').forEach((b) => b.addEventListener('click', () => { pick = b.dataset.pick; choose(); }));
-  $$('.bar [data-view]').forEach((b) => b.addEventListener('click', () => { view = b.dataset.view; choose(); }));
   $$('[data-side-to]').forEach((b) => b.addEventListener('click', () => { finish(); setSide(b.dataset.sideTo); }));
   $$('[data-theme-to]').forEach((b) => b.addEventListener('click', () => { setTheme(b.dataset.themeTo); save('theme', b.dataset.themeTo); show(); }));
   $('[data-play]').addEventListener('click', () => {
@@ -220,54 +236,20 @@
     show();
   });
   calm.addEventListener('change', finish);
-  small.addEventListener('change', finish);
+  small.addEventListener('change', () => { finish(); fit(); });
   let width = innerWidth;
-  addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; finish(); } });
+  addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; finish(); fit(); } });
+  ['wheel', 'pointerdown', 'keydown'].forEach((e) => $('.view').addEventListener(e, grab, { passive: true }));
   // Hors de l'écran, la scène attend.
   new IntersectionObserver(([e]) => {
     seen = e.isIntersecting;
     if (running) anims.forEach((a) => (seen ? a.play() : a.pause()));
   }, { threshold: .35 }).observe($('.stage'));
 
-  // Zip d'un seul fichier, sans compression : le skill se télécharge sans serveur.
-  function zip(name, text) {
-    const enc = new TextEncoder(), n = enc.encode(name), data = enc.encode(text);
-    let crc = -1;
-    for (const b of data) { crc ^= b; for (let k = 0; k < 8; k++) crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0); }
-    crc = (crc ^ -1) >>> 0;
-    const t = new Date();
-    const time = t.getHours() << 11 | t.getMinutes() << 5 | t.getSeconds() >> 1;
-    const date = (t.getFullYear() - 1980) << 9 | (t.getMonth() + 1) << 5 | t.getDate();
-    const pack = (f) => { const v = new DataView(new ArrayBuffer(f.reduce((a, [s]) => a + s, 0))); let o = 0; for (const [s, x] of f) { s === 2 ? v.setUint16(o, x, true) : v.setUint32(o, x, true); o += s; } return v.buffer; };
-    const common = [[2, 20], [2, 0x800], [2, 0], [2, time], [2, date], [4, crc], [4, data.length], [4, data.length], [2, n.length], [2, 0]];
-    const local = pack([[4, 0x04034b50], ...common]);
-    const central = pack([[4, 0x02014b50], [2, 20], ...common, [2, 0], [2, 0], [2, 0], [4, 0], [4, 0]]);
-    const offset = local.byteLength + n.length + data.length;
-    const end = pack([[4, 0x06054b50], [2, 0], [2, 0], [2, 1], [2, 1], [4, central.byteLength + n.length], [4, offset], [2, 0]]);
-    return new Blob([local, n, data, central, n, end], { type: 'application/zip' });
-  }
   // Le message s'affiche à côté du bouton cliqué ; ses textes viennent de lang.js.
   const say = (t, near) => { near.closest('.side').querySelector('.msg').innerHTML = t; };
 
-  $$('[data-download]').forEach((b) => b.addEventListener('click', async () => {
-    const data = zip('markdown-clair/SKILL.md', SKILL), filename = 'markdown-clair.zip';
-    try {
-      const host = window.claude?.use ? await window.claude.use('downloads') : null;
-      if (host) await host.save({ filename, data });
-      else {
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(data); a.download = filename;
-        document.body.append(a); a.click(); a.remove();
-        setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-      }
-      say(ui.ready, b);
-    } catch { say(ui.failed, b); }
-  }));
-  $('[data-copy]').addEventListener('click', async ({ currentTarget: b }) => {
-    try { await navigator.clipboard.writeText(SKILL); say(ui.copied, b); }
-    catch { say(ui.blocked, b); }
-  });
-
+  $$('[data-download]').forEach((b) => b.addEventListener('click', () => say(ui.ready, b)));
   $$('[data-line]').forEach((b) => b.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(b.previousElementSibling.textContent); say(ui.lineCopied, b); }
     catch { say(ui.lineBlocked, b); }
@@ -281,12 +263,12 @@
   $$('[data-label]').forEach((el) => { PAGE_FR[el.dataset.label] = el.getAttribute('aria-label'); });
   function setLang(to) {
     lang = to; ui = UI[to];
-    const page = to === 'fr' ? PAGE_FR : PAGE_EN;
+    const text = to === 'fr' ? PAGE_FR : PAGE_EN;
     document.documentElement.lang = to;
     document.title = ui.title;
     $('meta[name=description]').content = ui.description;
-    $$('[data-t]').forEach((el) => { el.innerHTML = page[el.dataset.t]; }); // textes du site, jamais d'un visiteur
-    $$('[data-label]').forEach((el) => el.setAttribute('aria-label', page[el.dataset.label]));
+    $$('[data-t]').forEach((el) => { el.innerHTML = text[el.dataset.t]; }); // textes du site, jamais d'un visiteur
+    $$('[data-label]').forEach((el) => el.setAttribute('aria-label', text[el.dataset.label]));
     $$('.install .msg').forEach((m) => { m.textContent = ''; });
     press('[data-lang]', 'lang', to);
     if (running) scene();

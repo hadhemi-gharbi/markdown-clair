@@ -1,0 +1,3 @@
+For your 8 people and your budget of €60 a month, I recommend Atelier. Solo costs €12 a month but is limited to 1 person, with 20 GB of storage, manual backups and support by email. Atelier costs €48 a month for 10 people, with 250 GB, a backup every night and support by email within 24 hours. Studio costs €95 a month, with no limit on people, 2 TB, a backup every hour and support by phone, but it is over your budget.
+
+If you grow past 10 people, you will need Studio, because Atelier stops there. And if you work without a team, Solo is enough, but you will have to remember to back up yourself.

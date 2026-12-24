@@ -1,49 +1,37 @@
-// Transforme content/fr et content/en en public/data.js, avec markdown-it (le moteur de l'aperçu de VS Code).
-import { readFileSync, writeFileSync } from 'node:fs';
+// Prépare public/ : les réponses comparées (data.js), les pages d'exemple (pages/) et le zip du skill.
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import MarkdownIt from 'markdown-it';
 
 const md = new MarkdownIt({ html: false, linkify: true, breaks: false });
-const read = (f) => readFileSync(new URL(`content/${f}`, import.meta.url), 'utf8');
-const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const at = (path) => new URL(path, import.meta.url);
+const read = (path) => readFileSync(at(path), 'utf8');
 
 // Les tableaux défilent dans leur propre cadre sur petit écran.
-const preview = (s) => md.render(s)
+const preview = (s) => md.render(s.trim())
   .replace(/<table>/g, '<div class="scroll"><table>').replace(/<\/table>/g, '</table></div>');
 
-const inline = (s) => esc(s)
-  .replace(/`[^`]+`/g, '<i class="t-code">$&</i>')
-  .replace(/\*\*[^*]+\*\*/g, '<b>$&</b>')
-  .replace(/https?:\/\/[^\s)]*[^\s),.]/g, '<u>$&</u>');
+const NAMES = ['bilan', 'comparaison', 'guide', 'reunion'];
+const demos = Object.fromEntries(['fr', 'en'].map((lang) => [lang, Object.fromEntries(NAMES.map((name) => [name, {
+  // En français, le fichier de départ de « reunion » est celui du dossier exemples/.
+  avant: preview(read(lang === 'fr' && name === 'reunion' ? '../exemples/reunion.md' : `content/${lang}/${name}.avant.md`)),
+  apres: preview(read(`content/${lang}/${name}.apres.md`)),
+}]))]));
+writeFileSync(at('public/data.js'), `// Fichier généré par build.mjs : modifier content/, puis lancer « npm run build ».\nconst DEMOS = ${JSON.stringify(demos, null, 1)};\n`);
 
-function source(s) {
-  let fence = false;
-  return s.trimEnd().split('\n').map((line) => {
-    let cls = '', body;
-    if (/^\s*```/.test(line)) { fence = !fence; body = esc(line); cls = 'fence'; }
-    else if (fence) { body = esc(line); cls = 'fence'; }
-    else if (/^#/.test(line)) { body = esc(line); cls = 'head'; }
-    else if (/^\|/.test(line)) { body = inline(line).replace(/\|/g, '<s>|</s>'); cls = 'row'; }
-    else if (/^> /.test(line)) { body = inline(line); cls = 'quote'; }
-    else body = inline(line).replace(/^(\d+\.|-)(?= )/, '<em>$1</em>');
-    return `<span class="ln ${cls}">${body || ' '}</span>`;
-  }).join('');
+// Les pages françaises viennent de exemples/. Les anglaises sont assemblées avec le modèle du skill.
+const start = read('../markdown-clair/modele/debut.html');
+const end = read('../markdown-clair/modele/fin.html').replace('Mis en page avec', 'Designed with').replace(', créé par', ', created by');
+for (const lang of ['fr', 'en']) {
+  mkdirSync(at(`public/pages/${lang}/`), { recursive: true });
+  for (const name of NAMES) {
+    writeFileSync(at(`public/pages/${lang}/${name}.html`), lang === 'fr' ? read(`../exemples/${name}.html`) : start + read(`content/en/${name}.html`) + end);
+  }
 }
-
-// Un morceau par fichier de content/<langue>/ ; app.js les assemble selon le choix du visiteur.
-const demos = Object.fromEntries(['fr', 'en'].map((lang) => [lang, Object.fromEntries(
-  ['texte', 'tableau', 'etapes', 'code', 'points'].map((name) => [name, Object.fromEntries(['avant', 'apres'].map((side) => {
-    const text = read(`${lang}/${name}.${side}.md`).trim();
-    return [side, { preview: preview(text), source: source(text) }];
-  }))]),
-)]));
-
-writeFileSync(new URL('public/data.js', import.meta.url),
-  `// Fichier généré par build.mjs : modifier content/ ou le SKILL.md, puis lancer « npm run build ».\nconst DEMOS = ${JSON.stringify(demos, null, 1)};\nconst SKILL = ${JSON.stringify(readFileSync(new URL('../markdown-clair/SKILL.md', import.meta.url), 'utf8'))};\n`);
+copyFileSync(at('../markdown-clair.zip'), at('public/markdown-clair.zip'));
 
 // Chaque fichier reçoit son empreinte dans index.html : un navigateur ne mélange jamais deux versions.
-const page = new URL('public/index.html', import.meta.url);
-writeFileSync(page, readFileSync(page, 'utf8').replace(/(href|src)="(style\.css|lang\.js|data\.js|app\.js)(\?v=\w+)?"/g, (_, attr, file) => {
-  const hash = createHash('sha256').update(readFileSync(new URL(`public/${file}`, import.meta.url))).digest('hex').slice(0, 10);
+writeFileSync(at('public/index.html'), read('public/index.html').replace(/(href|src)="(style\.css|lang\.js|data\.js|app\.js|markdown-clair\.zip)(\?v=\w+)?"/g, (_, attr, file) => {
+  const hash = createHash('sha256').update(readFileSync(at(`public/${file}`))).digest('hex').slice(0, 10);
   return `${attr}="${file}?v=${hash}"`;
 }));

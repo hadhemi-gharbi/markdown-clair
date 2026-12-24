@@ -1,2 +1,4 @@
 node_modules/
 .wrangler/
+public/pages/
+public/markdown-clair.zip
