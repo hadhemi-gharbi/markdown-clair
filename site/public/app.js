@@ -13,7 +13,7 @@
   function fit() {
     const doc = page?.contentDocument;
     if (!doc?.body) return [];
-    const box = $('.view').clientWidth, wide = small.matches ? 400 : 1180, k = box / wide;
+    const box = $('.view').clientWidth, wide = small.matches ? 400 : 880, k = box / wide;
     page.style.width = `${wide}px`;
     page.style.height = `${doc.body.offsetHeight}px`;
     page.style.transform = `scale(${k})`;
@@ -28,7 +28,7 @@
     const frame = document.createElement('iframe');
     frame.inert = true; // la fenêtre .view défile, pas la page
     frame.title = ui.asks[pick][2];
-    frame.style.width = small.matches ? '400px' : '1180px';
+    frame.style.width = small.matches ? '400px' : '880px';
     frame.src = url;
     page = frame;
     ready = new Promise((done) => frame.addEventListener('load', async () => {
