@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23cdbfff'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h9' stroke='%231c1130' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=ffdadd5012">
+<link rel="stylesheet" href="style.css?v=985ff2d4c1">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -53,11 +53,14 @@
   <div class="intro">
     <div>
       <h1 data-t="h1">Ton Markdown, enfin agréable à lire</h1>
-      <p data-t="intro">markdown-clair est un skill pour Claude Code. Il range tes fichiers et tes réponses en vrais tableaux, listes et titres.</p>
+      <p data-t="intro">Les longues réponses de Claude Code arrivent souvent en blocs serrés. Ce skill les range en tableaux, listes et titres, sans changer le contenu.</p>
     </div>
+    <div class="side">
     <div class="acts">
       <button class="cta" data-download><svg><use href="#i-down"/></svg><span data-t="download">Télécharger le skill</span></button>
       <button class="again" data-play><svg><use href="#i-again"/></svg><span></span></button>
+    </div>
+    <p class="msg" role="status" data-t="oneFile">Un seul fichier texte à ajouter, rien d'autre à installer.</p>
     </div>
   </div>
 
@@ -84,13 +87,13 @@
   <div class="stage">
     <div class="room">
       <div class="desk" aria-hidden="true"></div>
-      <div class="stand" aria-hidden="true"></div>
       <svg class="mug" viewBox="0 0 90 80" aria-hidden="true"><ellipse cx="38" cy="73" rx="38" ry="6" fill="#1c1130" opacity=".16"/><path d="M62 24h9a11 11 0 0 1 0 28h-10" fill="none" stroke="#6f55c9" stroke-width="7"/><path d="M12 12h52v48a12 12 0 0 1-12 12H24a12 12 0 0 1-12-12Z" fill="#7d62d8"/><path d="M12 12h12v60a12 12 0 0 1-12-12Z" fill="#6a50c4"/><ellipse cx="38" cy="12" rx="26" ry="5" fill="#2b1a4d"/></svg>
       <svg class="plant" viewBox="0 0 110 120" aria-hidden="true"><ellipse cx="55" cy="112" rx="42" ry="7" fill="#1c1130" opacity=".16"/><g fill="#3d7a5e"><path d="M55 74C30 66 14 46 12 20c24 6 40 26 43 54Z"/><path d="M55 74c25-6 42-24 45-48-25 4-42 22-45 48Z" fill="#4c9172"/><path d="M55 76C42 54 42 26 56 4c13 24 12 50-1 72Z" fill="#59a383"/></g><path d="M29 72h52l-6 40H35Z" fill="#2b1a4d"/><path d="M26 68h58v11H26Z" fill="#3b2468"/></svg>
-      <div class="keys" aria-hidden="true"></div>
-      <svg class="mouse" viewBox="0 0 60 44" aria-hidden="true"><ellipse cx="30" cy="36" rx="29" ry="7" fill="#1c1130" opacity=".18"/><path d="M4 26C4 12 15 5 30 5s26 7 26 21-11 13-26 13S4 40 4 26Z" fill="#2b1a4d"/><path d="M30 6v11" stroke="#8f7ad0" stroke-width="3"/></svg>
+      <div class="deck" aria-hidden="true"><div class="keys"></div><div class="pad"><i></i></div></div>
+      <div class="hinge" aria-hidden="true"></div>
 
       <div class="monitor">
+        <div class="back" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h9"/></svg></div>
         <div class="screen">
           <svg class="wall" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#3a2370" d="M0 0h1200v700H0z"/><circle cx="880" cy="250" r="120" fill="#cdbfff"/><path fill="#5a3fa8" d="M0 420c200-120 380-90 560-10s400 60 640-90v380H0z"/><path fill="#432a83" d="M0 520c220-90 420-20 640 20s380-20 560-90v250H0z"/><path fill="#2b1a4d" d="M0 620c260-70 520 10 760 0s320-50 440-70v150H0z"/></svg>
           <div class="panel" aria-hidden="true"><span class="spaces"><i></i><i></i><i></i></span><time></time><span class="tray"><svg><use href="#i-wifi"/></svg><svg><use href="#i-sound"/></svg></span></div>
@@ -125,7 +128,14 @@
   </div>
 
   <div class="under">
-    <p class="note" data-t="note">Les deux côtés disent la même chose, avec les mêmes chiffres. Seule la mise en forme change. C'est un exemple écrit d'avance en suivant les règles du skill.</p>
+    <div>
+      <h2 data-t="tryH">Essaie-le sur ta prochaine réponse</h2>
+      <p class="note" data-t="note">Les deux côtés disent la même chose, avec les mêmes chiffres. Seule la mise en forme change. C'est un exemple écrit d'avance en suivant les règles du skill.</p>
+    </div>
+    <div class="side">
+      <button class="cta" data-download><svg><use href="#i-down"/></svg><span data-t="download">Télécharger le skill</span></button>
+      <p class="msg" role="status" data-t="steps">Trois étapes pour l'installer, expliquées plus bas.</p>
+    </div>
   </div>
 </section>
 
@@ -139,7 +149,7 @@
 </section>
 
 <section class="install" id="installer">
-  <div>
+  <div class="side">
     <h2 data-t="instH">Installe-le dans Claude Code</h2>
     <button class="cta" data-download><svg><use href="#i-down"/></svg><span data-t="download">Télécharger le skill</span></button>
     <button data-t="copy" class="ghost" data-copy>Copier le fichier SKILL.md</button>
@@ -154,10 +164,10 @@
 </section>
 </main>
 
-<footer><p data-t="foot">Démonstration indépendante, sans lien avec Microsoft ni Anthropic. L'ordinateur et ses fenêtres sont dessinés.</p><a data-t="again" href="#demo">Revoir la démo</a></footer>
+<footer><p data-t="foot">Démonstration indépendante, sans lien avec Microsoft ni Anthropic. L'ordinateur portable et ses fenêtres sont dessinés.</p><a data-t="again" href="#demo">Revoir la démo</a></footer>
 
-<script src="lang.js?v=e1bf0adebb"></script>
+<script src="lang.js?v=26e9e4ee1f"></script>
 <script src="data.js?v=ae1f3dee7c"></script>
-<script src="app.js?v=9541c4f545"></script>
+<script src="app.js?v=c314ceaea2"></script>
 </body>
 </html>

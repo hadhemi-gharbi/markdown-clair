@@ -38,18 +38,18 @@
      Seuls transform et opacity bougent (et clip-path pour la frappe). */
   const OUT = 'cubic-bezier(.16,1,.3,1)', INOUT = 'cubic-bezier(.65,0,.35,1)';
   const calm = matchMedia('(prefers-reduced-motion: reduce)'), small = matchMedia('(max-width: 760px)');
-  let anims = [], running = false, seen = false;
+  let lead = 0, anims = [], running = false, seen = false;
 
   // steps : [instant en ms, valeur, courbe vers l'étape suivante]
   function track(el, prop, steps, total) {
-    const frames = steps.map(([t, value, easing = 'linear']) => ({ offset: Math.min(t / total, 1), [prop]: value, easing }));
+    const frames = steps.map(([t, value, easing = 'linear']) => ({ offset: Math.min(Math.max(t + lead, 0) / total, 1), [prop]: value, easing }));
     if (frames[0].offset > 0) frames.unshift({ ...frames[0], offset: 0, easing: 'linear' });
     if (frames.at(-1).offset < 1) frames.push({ ...frames.at(-1), offset: 1 });
     const a = el.animate(frames, { duration: total, fill: 'both' });
     a.pause();
     anims.push(a);
   }
-  const label = () => { win.classList.toggle('playing', running); $('[data-play] span').textContent = running ? ui.skip : ui.play; $('[data-play] use').setAttribute('href', running ? '#i-skip' : '#i-again'); };
+  const label = () => { $('.stage').classList.toggle('playing', running); $('[data-play] span').textContent = running ? ui.skip : ui.play; $('[data-play] use').setAttribute('href', running ? '#i-skip' : '#i-again'); };
 
   function finish() {
     anims.forEach((a) => a.cancel());
@@ -108,7 +108,8 @@
     finish();
     pick = 'tout'; view = 'preview'; draw(); setSide('apres');
     const phone = small.matches, T = 5900, gap = phone ? 620 : 900;
-    const total = T + 700 + 4 * gap + 1300 + 900;
+    const open = 1000, total = open + T + 700 + 4 * gap + 1300 + 900;
+    lead = open; // tout ce qui suit attend que le portable soit ouvert
     const rect = (s) => $(s).getBoundingClientRect(), scr = rect('.screen');
     const centre = (s) => { const r = rect(s); return [r.left - scr.left + r.width / 2, r.top - scr.top + r.height / 2]; };
     const [ax, ay] = centre('.dock .app'), [sx, sy] = centre('.send'), w = rect('.win');
@@ -119,16 +120,20 @@
     rewind(carry(T + 760, gap, total), total);
     const at = (x, y) => `translate(${x}px, ${y}px)`;
 
-    // Caméra : la pièce entière, puis on s'approche de l'écran quand VS Code s'ouvre.
+    // Caméra : le portable fermé, la pièce entière, puis on s'approche de l'écran quand VS Code s'ouvre.
     const far = phone ? 'translateY(26px) scale(.86)' : 'translateY(34px) scale(.76)';
-    track($('.room'), 'transform', [[1500, far, INOUT], [2900, 'none']], total);
-    track($('.off'), 'opacity', [[150, 1], [650, 0]], total);
+    track($('.room'), 'transform', [[-880, far.replace(/-?\d+px/, phone ? '-190px' : '-150px'), 'cubic-bezier(.4,0,.2,1)'], [-120, far], [1500, far, INOUT], [2900, 'none']], total);
+    const lid = (deg) => `perspective(6000px) rotateX(${deg}deg)`;
+    track($('.monitor'), 'transform', [[-800, lid(phone ? -108 : -114), 'cubic-bezier(.5,0,.15,1)'], [250, lid(0)]], total);
+    track($('.off'), 'opacity', [[120, 1], [520, 0]], total);
 
-    // Souris du bureau et pointeur à l'écran bougent ensemble.
+    // Le doigt sur le pavé tactile et le pointeur bougent ensemble.
     const x0 = scr.width * .62, y0 = scr.height * .62;
     track($('.cursor'), 'transform', [[500, at(x0, y0), INOUT], [1250, at(ax, ay)], [4900, at(ax, ay), INOUT], [5550, at(sx, sy)]], total);
     track($('.cursor'), 'opacity', [[300, 0], [500, 1], [1700, 1], [1900, 0], [4850, 0], [4950, 1], [6100, 1], [6300, 0]], total);
-    track($('.mouse'), 'transform', [[500, 'none', INOUT], [1250, at(-34, -8)], [4900, at(-34, -8), INOUT], [5550, 'none']], total);
+    const touch = $('.pad i');
+    track(touch, 'transform', [[500, at(40, 10), INOUT], [1250, at(-60, -40)], [4900, at(-60, -30), INOUT], [5550, at(70, 40)]], total);
+    track(touch, 'opacity', [[350, 0], [500, .9], [1400, .9], [1600, 0], [4850, 0], [4950, .9], [5700, .9], [5900, 0]], total);
 
     // Le clic ouvre la fenêtre depuis l'icône.
     track($('.dock .app'), 'transform', [[1250, 'none'], [1340, 'scale(.82)', OUT], [1600, 'none']], total);
@@ -177,6 +182,7 @@
   // Un choix du visiteur : le même geste, en court.
   function choose() {
     finish();
+    lead = 0;
     draw();
     show();
     if (calm.matches) return;
@@ -197,8 +203,10 @@
     if (seenPart < r.height * .7) $('.stage').scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
   }
 
-  // Quinze colonnes de touches ; six d'entre elles s'allument pendant la frappe.
-  $('.keys').innerHTML = [[3, 1], [6, 2], [9, 1], [5, 3], [11, 2], [8, 3]].map(([x, y]) => `<i style="left:${x * 100 / 15}%;top:${y * 25}%"></i>`).join('');
+  // Le clavier : cinq rangées, des touches plus larges sur les bords ; six touches s'allument pendant la frappe.
+  const lit = ['1-4', '2-2', '1-9', '3-5', '2-8', '1-7'];
+  $('.keys').innerHTML = [[...Array(13).fill(1), 2], [1.5, ...Array(12).fill(1), 1.5], [1.8, ...Array(11).fill(1), 2.2], [2.4, ...Array(10).fill(1), 2.6], [1.3, 1.3, 1.3, 6.2, 1.3, 1.2, 1.2, 1.2]]
+    .map((row, r) => `<div>${row.map((w, c) => `<b style="flex:${w}">${lit.includes(`${r}-${c}`) ? '<i></i>' : ''}</b>`).join('')}</div>`).join('');
   const now = new Date();
   $('.panel time').textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
 
@@ -238,7 +246,8 @@
     const end = pack([[4, 0x06054b50], [2, 0], [2, 0], [2, 1], [2, 1], [4, central.byteLength + n.length], [4, offset], [2, 0]]);
     return new Blob([local, n, data, central, n, end], { type: 'application/zip' });
   }
-  const say = (t) => { $('.msg').textContent = t; };
+  // Le message s'affiche à côté du bouton cliqué ; ses textes viennent de lang.js.
+  const say = (t, near) => { near.closest('.side').querySelector('.msg').innerHTML = t; };
 
   $$('[data-download]').forEach((b) => b.addEventListener('click', async () => {
     const data = zip('markdown-clair/SKILL.md', SKILL), filename = 'markdown-clair.zip';
@@ -251,12 +260,12 @@
         document.body.append(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(a.href), 10000);
       }
-      say(ui.ready);
-    } catch { say(ui.failed); }
+      say(ui.ready, b);
+    } catch { say(ui.failed, b); }
   }));
-  $('[data-copy]').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(SKILL); say(ui.copied); }
-    catch { say(ui.blocked); }
+  $('[data-copy]').addEventListener('click', async ({ currentTarget: b }) => {
+    try { await navigator.clipboard.writeText(SKILL); say(ui.copied, b); }
+    catch { say(ui.blocked, b); }
   });
 
   // Langue : ?lang=en, puis le dernier choix, puis la langue du navigateur.
@@ -271,7 +280,7 @@
     $('meta[name=description]').content = ui.description;
     $$('[data-t]').forEach((el) => { el.innerHTML = page[el.dataset.t]; }); // textes du site, jamais d'un visiteur
     $$('[data-label]').forEach((el) => el.setAttribute('aria-label', page[el.dataset.label]));
-    say('');
+    $('.install .msg').textContent = '';
     press('[data-lang]', 'lang', to);
     if (running) scene();
     else { draw(); label(); }
